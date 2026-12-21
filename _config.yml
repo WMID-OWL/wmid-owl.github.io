@@ -1,0 +1,3 @@
+# Publish the MP4 derivatives. The control room still edits the original GIFs in Git.
+exclude:
+  - assets/images/finishers

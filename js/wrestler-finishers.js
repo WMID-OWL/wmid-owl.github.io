@@ -84,7 +84,14 @@
 
         const showGif = () => {
             const image = new Image();
-            image.loading="lazy"; image.src=finisher.gif;
+            image.loading="lazy";
+            const original = finisher.gif;
+            const fromRepo=original.startsWith("assets/images/finishers/") && !original.includes("..");
+            const raw="https://raw.githubusercontent.com/WMID-OWL/wmid-owl.github.io/main/";
+            image.src=fromRepo && location.hostname==="wmid-owl.github.io" ? raw+original : original;
+            if(fromRepo && image.src!==raw+original) {
+                image.onerror=()=>{image.onerror=null;image.src=raw+original};
+            }
             image.alt=finisher.name+" finisher";
             media.replaceChildren(image);
         };

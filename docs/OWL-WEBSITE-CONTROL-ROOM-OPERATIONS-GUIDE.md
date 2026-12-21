@@ -526,7 +526,7 @@ As of September 22, 2026:
 - A completed show with results and no remaining bookings can publish Innanet coverage. Landscape syncs eligible completed weekly shows individually.
 - After Dark requires Ascension and Revolt in the same OWL week. Sunday Disservice follows the weekly edition. The monthly WWoW workflow checks the closed month and preserves frozen history.
 - Standard text coverage uses stored results and ratings. It works offline and makes no paid calls. The separate Sunday audio workflow keeps its existing enable switch.
-- Portrait and finisher previews are regenerated from changed originals. Original media stays available as a fallback.
+- Portrait and finisher previews are regenerated from changed originals. The Pages build omits the wrestler GIF directory. Profile videos fall back to the original GIFs in the repository. Team finishers stay on Pages.
 - The production checks run a synthetic week in a temporary folder and use memory for Chrome saves. Run `node scripts/test-publishing.mjs` from the repository root to rehearse publication locally without modifying the live data.
 
 

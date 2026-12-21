@@ -101,7 +101,9 @@ try{
   await page.waitForFunction(()=>[...document.querySelectorAll(".roster-card-link img")].some(img=>img.src.includes("/assets/previews/") && img.naturalWidth>0));
   await goto("wrestler.html?id=rey-fenix");
   await page.waitForSelector('video[src*="assets/previews/"]',{state:"attached"});
-  console.log("Optimized portrait and finisher passed");
+  await page.locator('video[src*="assets/previews/"]').first().evaluate(clip=>clip.dispatchEvent(new Event("error")));
+  await page.waitForSelector('.finisher-card-media img[src*="assets/images/finishers/"]',{state:"attached"});
+  console.log("Optimized portrait, finisher and GIF fallback passed");
   for(const width of [390,1366]){
    await page.setViewportSize({width,height:880});await goto("index.html");
    const pos=await page.evaluate(()=>({x:document.documentElement.scrollWidth,top:document.getElementById("owl-broadcasts").getBoundingClientRect().top,count:document.querySelectorAll("#owl-broadcasts article").length}));
