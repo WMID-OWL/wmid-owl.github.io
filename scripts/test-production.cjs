@@ -16,7 +16,7 @@ try{
   await page.evaluate(async()=>{
    window.mem={};
    const dir=path=>({name:"test",queryPermission:async()=>"granted",requestPermission:async()=>"granted",
-     getDirectoryHandle:async p=>dir(path+p+"/"),
+     removeEntry:async f=>{delete mem[path+f]},getDirectoryHandle:async p=>dir(path+p+"/"),
      getFileHandle:async f=>{const file=path+f;
       return {name:f,getFile:async()=>new File([mem[file]??await (await fetch(file)).text()],f),createWritable:async()=>({write:async x=>mem[file]=x,close:async()=>{}})}}});
    owlRepositoryHandle=dir("");

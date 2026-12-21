@@ -284,7 +284,7 @@
         }
     }
     let counts;
-    window.addEventListener("owl-control-room-data-loaded",()=>{
+    window.addEventListener("owl-control-room-data-loaded",()=>queueMicrotask(()=>{
         const data=fields(),events=data.events;
         const next={matches:data.matches.length,bookings:data.announcedMatches.length,segments:data.segments.length,events:events.length};
         if(counts)for(const type in next)if(next[type]!==counts[type])owLog(type+" • "+counts[type]+" → "+next[type]);
@@ -301,6 +301,6 @@
             button.id="owl-build-check";button.onclick=()=>go("parameters");$("owl-log").after(button);
         }
         addSearch();
-    });
+    }));
     document.addEventListener("click",e=>{if(e.target.closest(".cr-tool-jump-link"))requestAnimationFrame(addSearch)});
 })();
