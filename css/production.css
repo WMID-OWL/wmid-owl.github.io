@@ -32,7 +32,7 @@
 #owl-health p{justify-content:space-between;padding:6px 0}
 #owl-jobs a{display:block;font-size:13px;color:#99ceff;padding:5px 0}
 #owl-refresh,#owl-build-check{margin-top:12px}
-.owl-alert,#owl-jobs a.owl-alert,#cr-tool-desk button.owl-alert{color:#ffbe82;text-align:left}
+#owl-card .owl-alert,.owl-alert,#owl-jobs a.owl-alert,#cr-tool-desk button.owl-alert{color:#ffbe82;text-align:left}
 .desk-actions{display:flex;gap:8px}
 #owl-save-order{background:#125bb6!important}
 .owl-recovery:not(:empty){font-size:14px;padding:12px;background:#122c3e;margin:10px 0;color:#d7eafe}

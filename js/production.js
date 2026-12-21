@@ -112,6 +112,17 @@
             const label=sides.join(" vs. ") || m.matchType;
             const copy=make("div","");
             copy.append(make("strong",label),make("small",[m.stipulation||m.matchType,i==null?"Result recorded":m.matchGraphic?.src?"Art ready":"Needs art"].filter(Boolean).join(" • ")));
+            if(i!=null && typeof crResultsDetectTournamentLink==="function"){
+                const link=m.tournamentLink || crResultsDetectTournamentLink(m);
+                const tournament=link && data.tournaments?.tournaments?.find(t=>t.id===link.tournamentId);
+                const bracket=tournament?.brackets?.find(b=>b.id===link.bracketId);
+                if(bracket){
+                    const duplicate=tournament.broadcasts?.find(b=>/^upcoming$/i.test(b.status) &&
+                        b.matches?.some(r=>r.bracketId===bracket.id && r.matchId===link.bracketMatchId));
+                    copy.append(make("small",bracket.name+" • Round "+link.roundOrder));
+                    if(duplicate)copy.append(make("small","Also listed on "+duplicate.title+". Saving this result will remove the duplicate slot.","owl-alert"));
+                }
+            }
             item.append(make("span",String(n).padStart(2,"0")),copy);
             if(i!=null && order.length>1 && show().status!=="completed"){
                 item.draggable=true;

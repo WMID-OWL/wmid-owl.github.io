@@ -1559,6 +1559,13 @@ function crResultsGetBroadcastMatches(
             : [];
 
 
+    // Reserve the normal card when a legacy booking has a single safe
+    // bracket match. Never offer the same finish in two result selectors.
+    const booked = new Set((owlControlRoomData.announcedMatches || [])
+        .map(row => row.tournamentLink || crResultsDetectTournamentLink(row))
+        .filter(link => link && link.tournamentId === context.tournament.id)
+        .map(link => link.bracketId + "/" + link.bracketMatchId));
+
     return references
 
         .map(
@@ -1567,6 +1574,7 @@ function crResultsGetBroadcastMatches(
                 index
             ) =>
 
+                booked.has(reference.bracketId + "/" + reference.matchId) ? null :
                 crResultsBuildBroadcastMatch(
 
                     context.tournament,
@@ -2968,6 +2976,16 @@ function crResultsBuildTournamentAdvancementUpdate(
     bracketMatch.matchRecordId =
         match.id;
 
+
+    // Match Booker already handles explicit promotions. Apply the same
+    // rule to a result linked later, in the same reversible file write.
+    if (!match.tournamentBroadcast) {
+        for (const block of tournament.broadcasts || []) {
+            if (!Array.isArray(block.matches) || !/^upcoming$/i.test(block.status)) continue;
+            block.matches = block.matches.filter(ref =>
+                ref.bracketId !== bracket.id || ref.matchId !== bracketMatch.id);
+        }
+    }
 
     bracketSetup.rounds =
 

@@ -52,6 +52,29 @@ try{
  assert.equal(await page.inputValue("#cr-segment-event"),"");
  assert.equal(await page.locator("#owl-card li").count(),7);
  assert.match(await page.locator("#cr-runbook-current-week").textContent(),/July 2026.*Week 1/);
+ // Rehearse unresolved links only. Never stage a test winner in a file.
+ const rehearsal=await page.evaluate(id=>{
+   const db=owlControlRoomData.tournaments;
+   const card=owlControlRoomData.announcedMatches.filter(m=>m.eventId===id);
+   let links=0,duplicates=0;
+   for(const m of card){
+     const link=m.tournamentLink || crResultsDetectTournamentLink(m);
+     if(!link) continue;
+     links++;
+     const t=db.tournaments.find(t=>t.id===link.tournamentId);
+     const refs=r=>r.bracketId===link.bracketId && r.matchId===link.bracketMatchId;
+     for(const b of t.broadcasts||[]){
+       if(!/^upcoming$/i.test(b.status) || !b.matches.some(refs))continue;
+       if(crResultsGetBroadcastMatches({tournament:t,broadcast:b}).some(x=>x.tournamentLink.bracketId===link.bracketId && x.tournamentLink.bracketMatchId===link.bracketMatchId))throw Error("Duplicate result entry");
+       const draft=crResultsBuildTournamentAdvancementUpdate(db,{...m,tournamentLink:link},{resultType:"win",winningSideIndex:0});
+       const after=draft.database.tournaments.find(v=>v.id===t.id).broadcasts.find(v=>v.id===b.id);
+       if(!draft.changed || after.matches.some(refs) || after.matches.length!==b.matches.length-1)throw Error("Duplicate broadcast assignment");
+       duplicates++;
+     }
+   }
+   return {links,duplicates};
+ },july);
+ console.log("Rehearsed tournament links",rehearsal);
  const move=page.locator("#owl-card button:enabled").first();
  await page.locator("#owl-steps button").filter({hasText:"Graphics"}).click();
  await page.waitForFunction(id=>document.getElementById("cr-match-card-event").value===id,july);
