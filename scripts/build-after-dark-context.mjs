@@ -1542,10 +1542,13 @@ const output = {
     pendingWeeks
 };
 
-await writeJson(
-    "data/after-dark/generation-queue.json",
-    output
-);
+// Rechecking the same queue should leave a clean working tree.
+const queuePath = "data/after-dark/generation-queue.json";
+const previousQueue = await readJson(queuePath, null);
+if (!previousQueue || JSON.stringify({...previousQueue, generatedAt: undefined}) !==
+    JSON.stringify({...output, generatedAt: undefined})) {
+    await writeJson(queuePath, output);
+}
 
 console.log(
     `Built OWL After Dark generation context for ${pendingWeeks.length} pending week(s).`

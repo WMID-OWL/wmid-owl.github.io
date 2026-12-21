@@ -20,8 +20,10 @@ jobs:
             scripts
             .github
             assets/images/branding
+            assets/previews
           persist-credentials: false
       - run: node scripts/audit-site-data.mjs && node scripts/audit-automation-safety.mjs
+      - run: node scripts/test-publishing.mjs
       - name: Test in Chrome with in-memory saves
         run: |
           npm install --prefix "$RUNNER_TEMP/checks" --ignore-scripts --no-audit --no-fund playwright-core@1.55.0

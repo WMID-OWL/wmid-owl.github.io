@@ -10,6 +10,7 @@ on:
       - 'scripts/build-previews.mjs'
       - '.github/workflows/owl-previews.yml'
 permissions:
+  pages: write
   contents: write
 concurrency:
   group: previews-${{ github.ref }}
@@ -33,3 +34,9 @@ jobs:
           git commit -m "Refresh OWL portrait and finisher previews"
           git pull --rebase origin "${{ github.ref_name }}"
           git push
+          if [ "$GITHUB_REF_NAME" = main ]; then echo "OWL_PUBLISHED=yes" >> "$GITHUB_ENV"; fi
+      - name: Refresh Pages after a bot commit
+        if: success() && env.OWL_PUBLISHED == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

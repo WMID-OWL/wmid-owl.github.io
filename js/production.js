@@ -221,7 +221,19 @@
             ["Weekly runbook",false,"runbook"]
         ];
         $("owl-steps").replaceChildren(...steps.map(([label,done,tool])=>{
-            const btn=make("button",(done?"✓  ":"→  ")+label,done?"ready":"");btn.onclick=()=>go(tool);return btn;
+            const btn=make("button",(done?"✓  ":"→  ")+label,done?"ready":"");btn.onclick=()=>{
+                go(tool);
+                if(tool==="media"){
+                    const type=$("cr-media-type"), source=$("cr-match-card-source");
+                    if(type.value!=="matchCards" || source.value!=="event"){
+                        source.value="event";
+                        type.value="matchCards";
+                        type.dispatchEvent(new Event("change",{bubbles:true}));
+                    }
+                    addSearch();
+                }
+            };
+            return btn;
         }));
         paintCard();recent();health(e);
     }

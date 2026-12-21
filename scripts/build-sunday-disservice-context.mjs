@@ -2556,14 +2556,13 @@ const output = {
 };
 
 
-await writeJson(
-
-    "data/sunday-disservice/generation-queue.json",
-
-    output
-
-);
-
+// Rechecking the same queue should leave a clean working tree.
+const queuePath = "data/sunday-disservice/generation-queue.json";
+const previousQueue = await readJson(queuePath, null);
+if (!previousQueue || JSON.stringify({...previousQueue, generatedAt: undefined}) !==
+    JSON.stringify({...output, generatedAt: undefined})) {
+    await writeJson(queuePath, output);
+}
 
 console.log(
 

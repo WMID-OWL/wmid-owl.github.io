@@ -1,0 +1,124 @@
+{
+  "id": "2026-07",
+  "label": "July 2026",
+  "events": [
+    {
+      "periodId": "2026-07",
+      "stage": "week-1",
+      "eventId": "ascension-ep-1-2026-07-week-1",
+      "eventName": "Ascension Ep. 1",
+      "brand": "Ascension",
+      "eventType": "weekly",
+      "date": "2026-07-week-1-1",
+      "segmentRevision": "[]",
+      "generatedAt": "2026-12-21T04:57:29.233Z",
+      "model": "owl-results-desk",
+      "posts": [
+        {
+          "postId": "p01",
+          "accountId": "wrestlingwire",
+          "accountName": "The Wrestling Wire",
+          "handle": "@WrestlingWire",
+          "wrestlerId": "",
+          "type": "news-report",
+          "body": "Ascension Ep. 1 • 7 matches. Highest rating of the night — Mike Bailey vs. Lio Rush (99/100).",
+          "replyTo": "",
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0
+        },
+        {
+          "postId": "p02",
+          "accountId": "owlstats",
+          "accountName": "OWL Stats",
+          "handle": "@OWLStats",
+          "wrestlerId": "",
+          "type": "news-report",
+          "body": "#1  Jack Rabbid vs. Atua Tupu · Jack Rabbid wins · Pinfall · 13:03",
+          "replyTo": "",
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0
+        },
+        {
+          "postId": "p03",
+          "accountId": "owlstats",
+          "accountName": "OWL Stats",
+          "handle": "@OWLStats",
+          "wrestlerId": "",
+          "type": "news-report",
+          "body": "#2  Katsumi Nanami vs. Giulia · Giulia wins · Pinfall · 16:23",
+          "replyTo": "",
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0
+        },
+        {
+          "postId": "p04",
+          "accountId": "owlstats",
+          "accountName": "OWL Stats",
+          "handle": "@OWLStats",
+          "wrestlerId": "",
+          "type": "news-report",
+          "body": "#3  B.T.T.I.T.W (Best Tag Team In The World) vs. K.O.K : Kings Of Konsequence · B.T.T.I.T.W (Best Tag Team In The World) wins · Submission · 22:14",
+          "replyTo": "",
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0
+        },
+        {
+          "postId": "p05",
+          "accountId": "owlstats",
+          "accountName": "OWL Stats",
+          "handle": "@OWLStats",
+          "wrestlerId": "",
+          "type": "news-report",
+          "body": "#4  Liberty Van Horn vs. Roxanne Perez · Liberty Van Horn wins · KO · 11:55",
+          "replyTo": "",
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0
+        },
+        {
+          "postId": "p06",
+          "accountId": "owlstats",
+          "accountName": "OWL Stats",
+          "handle": "@OWLStats",
+          "wrestlerId": "",
+          "type": "news-report",
+          "body": "#5  Mike Bailey vs. Lio Rush · Mike Bailey wins · Pinfall · 12:48",
+          "replyTo": "",
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0
+        },
+        {
+          "postId": "p07",
+          "accountId": "owlstats",
+          "accountName": "OWL Stats",
+          "handle": "@OWLStats",
+          "wrestlerId": "",
+          "type": "news-report",
+          "body": "#6  Willow Nightingale vs. Davina Rose · Willow Nightingale wins · Pinfall · 09:06",
+          "replyTo": "",
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0
+        },
+        {
+          "postId": "p08",
+          "accountId": "owlstats",
+          "accountName": "OWL Stats",
+          "handle": "@OWLStats",
+          "wrestlerId": "",
+          "type": "news-report",
+          "body": "#7  Jayden Alfah vs. Ilja Dragunov · Jayden Alfah wins · Pinfall · 11:54",
+          "replyTo": "",
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0
+        }
+      ]
+    }
+  ]
+}

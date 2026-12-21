@@ -2879,11 +2879,13 @@ const output = {
 };
 
 
-await writeJson(
-    "data/innanet/generation-queue.json",
-    output
-);
-
+// Rechecking the same queue should leave a clean working tree.
+const queuePath = "data/innanet/generation-queue.json";
+const previousQueue = await readJson(queuePath, null);
+if (!previousQueue || JSON.stringify({...previousQueue, generatedAt: undefined}) !==
+    JSON.stringify({...output, generatedAt: undefined})) {
+    await writeJson(queuePath, output);
+}
 
 console.log(
     `Built Innanet generation context for ${queue.length} pending event(s).`

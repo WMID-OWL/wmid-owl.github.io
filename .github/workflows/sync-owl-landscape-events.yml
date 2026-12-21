@@ -15,6 +15,7 @@ on:
       - "data/landscape/location-pools.json"
       - "scripts/sync-owl-landscape-events.mjs"
 permissions:
+  pages: write
   contents: write
 concurrency:
   group: landscape-owl-sync
@@ -46,8 +47,16 @@ jobs:
           git commit \
             -m "Sync completed OWL events into Landscape"
           for attempt in 1 2 3; do
-            if git push origin HEAD:main; then exit 0; fi
+            if git push origin HEAD:main; then
+              echo "OWL_PUBLISHED=yes" >> "$GITHUB_ENV"
+              exit 0
+            fi
             git fetch --no-tags origin main
             git rebase FETCH_HEAD || exit 1
           done
           exit 1
+      - name: Refresh Pages after a bot commit
+        if: success() && env.OWL_PUBLISHED == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
