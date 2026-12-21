@@ -1597,12 +1597,12 @@ function renderTournamentBracketPage(
             "tournament-bracket-status"
         );
 
-    statusElement.textContent =
-        bracket.status || "";
+    const status = OwlCalendar.tournamentStatus({brackets:[bracket],status:bracket.status});
+    statusElement.textContent = status || "";
 
     statusElement.className =
         `tournament-bracket-status tournament-bracket-status-${getBracketStatusClass(
-            bracket.status
+            status
         )}`;
 
     syncTournamentCompetitionPageCopy(

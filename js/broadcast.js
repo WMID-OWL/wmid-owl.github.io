@@ -66,11 +66,15 @@
         const path="tournament.html?id="+encodeURIComponent(t.id);
         const panel=$("owl-race")||bar("Tournament tracker",document.querySelector(".champions-hero,.tournament-hero,.tournament-directory-hero"));
         if(panel.id)panel.append(item("span",OwlCalendar.tournamentStatus(t)+" • Tournament","owl-kicker"));
-        const rows=t.brackets.flatMap(b=>b.bracketSetup?.rounds?.flatMap(r=>r.matches||[])||[]).filter(m=>!m.isBye);
-        const wins=rows.filter(m=>m.winnerId).length, scheduled=rows.filter(m=>m.eventId&&!m.winnerId).length;
+        const onAir=new Set((t.broadcasts||[]).flatMap(b=>(b.matches||[]).map(m=>m.bracketId+"/"+m.matchId)));
+        const rows=(t.brackets||[]).flatMap(b=>(b.bracketSetup?.rounds||[]).flatMap(r=>
+            (r.matches||[]).filter(m=>!m.isBye).map(m=>({
+                decided:!!m.winnerId, scheduled:!!m.eventId || onAir.has(b.id+"/"+m.id)
+            }))));
+        const wins=rows.filter(m=>m.decided).length, scheduled=rows.filter(m=>m.scheduled&&!m.decided).length;
         const meter=item("progress");meter.max=rows.length||1;meter.value=wins;meter.setAttribute("aria-label","Decided matches");
         panel.append(item("h3",t.name));
-        if(rows.length)panel.append(meter,item("p",wins+" of "+rows.length+" decided • "+scheduled+" booked"));
+        if(rows.length)panel.append(meter,item("p",wins+" of "+rows.length+" decided"+(scheduled?" • "+scheduled+" scheduled":"")));
         panel.append(link(page==="tournament.html"?"All tournaments →":"View brackets →",page==="tournament.html"?"one-off-tournaments.html":path));
     }
     async function ranks(){

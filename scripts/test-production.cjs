@@ -112,6 +112,11 @@ try{
    assert.ok(await page.locator("#owl-top-five li").count()>0);
    assert.ok(await page.locator("#owl-feed article").count()>0);
   }
+  await goto("tournament.html?id=inaugural-championship-series");
+  assert.match(await page.locator('.tournament-bracket-card[href*="bracket=owl-world-championship"]').innerText(),/active|completed/i);
+  await goto("tournament-bracket.html?tournament=inaugural-championship-series&bracket=owl-world-championship");
+  assert.match(await page.innerText("#tournament-bracket-status"),/active|completed/i);
+  console.log("Inaugural bracket status passed");
   for (const path of ["owl-media.html","champions.html","one-off-tournaments.html","power-rankings.html","landscape.html","wrestler.html?id=rey-fenix","innanet.html"]) await goto(path);
  }
  assert.deepEqual(errors,[]);

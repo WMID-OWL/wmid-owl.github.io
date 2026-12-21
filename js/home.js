@@ -913,6 +913,12 @@ async function loadHomePage() {
 
                 `title.html?id=${encodeURIComponent(latestTitleChange.championshipId)}`;
 
+        } else {
+            const panel = document.getElementById("home-title-change-card");
+            panel.querySelector(".home-spotlight-label").textContent = "Championship watch";
+            document.getElementById("home-title-change-title").textContent = "The first champions have yet to be crowned.";
+            panel.querySelector(".home-title-change-transition").textContent = championships.length + " titles at stake";
+            document.getElementById("home-title-change-link").textContent = "View championships →";
         }
 
 

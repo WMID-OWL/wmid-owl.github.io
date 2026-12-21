@@ -727,7 +727,7 @@ function renderTournamentBracketGroups(
 
                                                 <strong>
                                                     ${escapeTournamentPageText(
-                                                        competition.status
+                                                        OwlCalendar.tournamentStatus({brackets:[competition],status:competition.status})
                                                     )}
                                                 </strong>
 
