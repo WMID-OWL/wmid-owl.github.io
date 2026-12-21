@@ -474,6 +474,7 @@
             } else {
                 const index = events.findIndex(event => event.id === ui.select.value);
                 if (index === -1) throw new Error("The selected event could not be found in data/events.json.");
+                if (JSON.stringify(editable(events[index])) !== JSON.stringify(original)) throw Error("The saved event changed outside this editor. Reload and review your draft.");
                 const stableId = events[index].id;
                 events[index] = storedRecord(form, events[index]);
                 events[index].id = stableId;
@@ -482,6 +483,9 @@
 
             events.sort(compareEvents);
             await writeEventsFile(fileHandle, events);
+            try { localStorage.removeItem(draftKey()); } catch {}
+            window.owlActiveShowId = savedId;
+            window.owLog?.("Saved "+form.name);
 
             pendingSelectionId = savedId;
             ui.mode.value = "edit";
@@ -513,11 +517,48 @@
         }
     }
 
+    // Only the editor fields are stored. No handles, uploads, or credentials.
+    const recovery = document.createElement("div");
+    recovery.className = "owl-recovery";
+    ui.selectRow.parentElement.after(recovery);
+    const draftKey = () => "owl.event.v1." + (owlRepositoryHandle?.name || "local") + "." +
+        (ui.mode.value === "create" ? "new" : ui.select.value);
+    function offerDraft() {
+        recovery.replaceChildren();
+        try {
+            const key = draftKey();
+            const draft = JSON.parse(localStorage.getItem(key));
+            if (!draft) return;
+            const restore = document.createElement("button");
+            const discard = document.createElement("button");
+            restore.type = discard.type = "button";
+            restore.textContent = "Restore draft";
+            discard.textContent = "Discard draft";
+            restore.onclick = () => {
+                if (JSON.stringify(original) !== draft.base && !confirm("The saved event has changed. Load the older draft for comparison?")) return;
+                for (const [name,field] of Object.entries(fields)) field.value = draft.values[name] || "";
+                review();
+                recovery.textContent = "Draft restored. Review before saving.";
+            };
+            discard.onclick = () => { localStorage.removeItem(key); recovery.replaceChildren(); };
+            recovery.append("Local draft • " + new Date(draft.time).toLocaleString()+" ",restore,discard);
+        } catch { recovery.textContent = "Draft recovery unavailable in this browser."; }
+    }
+    function backup() {
+        if (saving || (ui.mode.value === "edit" && !ui.select.value)) return;
+        try {
+            const values = Object.fromEntries(Object.entries(fields).map(([name,node])=>[name,node.value]));
+            localStorage.setItem(draftKey(),JSON.stringify({values,base:JSON.stringify(original),time:Date.now()}));
+            recovery.textContent = "Draft saved in this browser • "+new Date().toLocaleTimeString();
+        } catch { recovery.textContent = "Browser storage unavailable. Save your changes before leaving."; }
+    }
     ui.mode.addEventListener("change", changeMode);
     ui.select.addEventListener("change", loadSelected);
     Object.values(fields).forEach(field => {
         field.addEventListener("input", review);
         field.addEventListener("change", review);
+        field.addEventListener("input",backup);
+        field.addEventListener("change",backup);
     });
 
     document.addEventListener("click", event => {
@@ -530,6 +571,9 @@
 
     window.addEventListener("owl-control-room-data-loaded", populateEvents);
 
+    ui.mode.addEventListener("change",offerDraft);
+    ui.select.addEventListener("change",offerDraft);
+    window.addEventListener("owl-control-room-data-loaded",offerDraft);
     window.OWLEventEditorDiagnostics = {
         review,
         save,

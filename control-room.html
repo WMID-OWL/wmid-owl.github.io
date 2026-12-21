@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/style.css">
    <link rel="stylesheet" href="css/control-room.css?v=328a2b">
    <link rel="stylesheet" href="css/control-room-layout.css?v=329a1">
+    <link rel="stylesheet" href="css/production.css">
 </head>
 
 <body class="control-room-body">
@@ -51,6 +52,7 @@
             OPERATIONS
         </span>
 
+        <a class="cr-tool-jump-link" href="#cr-tool-desk">Active Show</a>
         <a class="cr-tool-jump-link" href="#cr-tool-runbook">
             Runbook
         </a>
@@ -275,6 +277,27 @@
     </section>
 
     <section id="cr-dashboard" hidden>
+        <section id="cr-tool-desk" class="control-room-panel">
+            <div class="desk-heading">
+                <div><p class="eyebrow">SHOW PRODUCTION</p><h2>Active Show</h2></div>
+                <label>WORKING ON<select id="owl-show"></select></label>
+            </div>
+            <div id="owl-summary"></div>
+            <div class="desk-grid">
+                <div>
+                    <div class="desk-heading"><h3>Card preview</h3><span id="owl-count"></span></div>
+                    <ol id="owl-card"></ol>
+                    <div class="desk-actions" id="owl-order" hidden><button id="owl-save-order">Save new order</button><button id="owl-undo">Reset</button></div>
+                    <p id="owl-card-state" role="status"></p>
+                </div>
+                <div><h3>Show checklist</h3><div id="owl-steps"></div>
+                    <h3>Automation</h3><div id="owl-health"></div>
+                    <button id="owl-refresh">Check GitHub runs</button>
+                    <div id="owl-jobs" aria-live="polite"></div>
+                </div>
+            </div>
+            <div class="desk-log"><h3>Recent changes</h3><div id="owl-log"></div></div>
+        </section>
 
         <section class="control-room-panel">
             <div class="control-room-panel-heading">
@@ -339,9 +362,7 @@
             </div>
 
             <p class="cr-editor-note">
-                The Runbook builds the recurring Ascension and Revolt workflow for the
-                active Monday–Sunday week, then adds PPV work only when an event in
-                data/events.json actually falls inside that week.
+                Choose the active show on the dashboard. The Runbook groups both weekly shows and any PPV in that OWL month and week.
             </p>
 
             <div class="cr-runbook-week-banner">
@@ -354,7 +375,7 @@
                 <div>
                     <span>EVENT-SPECIFIC WORK</span>
                     <strong id="cr-runbook-event-summary">—</strong>
-                    <small>Actual event dates override assumed PPV weekdays.</small>
+                    <small>PPV tasks follow the scheduled OWL week.</small>
                 </div>
             </div>
 
@@ -388,7 +409,7 @@
                 </article>
 
                 <article>
-                    <span>DUE TODAY</span>
+                    <span>DUE NOW</span>
                     <strong id="cr-runbook-due-count">0</strong>
                 </article>
 
@@ -507,13 +528,10 @@
 
                     <div class="cr-form-group">
                         <label for="cr-runbook-custom-due">
-                            DUE DATE
+                            DUE STAGE
                         </label>
 
-                        <input
-                            id="cr-runbook-custom-due"
-                            type="date"
-                        >
+                        <select id="cr-runbook-custom-due"></select>
                     </div>
                 </div>
 
@@ -2499,7 +2517,7 @@
                         >
 
                         <small class="cr-field-help">
-                            Accepts youtube.com, youtu.be, Shorts, Live, Embed, or a clean video ID.
+                            Paste the YouTube watch or share link. The video ID is saved with this event.
                         </small>
 
                     </div>
@@ -8818,13 +8836,10 @@
                     <div class="cr-form-group">
 
                         <label for="cr-after-dark-air-date">
-                            AIR DATE
+                            AIR WEEK
                         </label>
 
-                        <input
-                            id="cr-after-dark-air-date"
-                            type="date"
-                        >
+                        <select id="cr-after-dark-air-date"></select>
 
                     </div>
 
@@ -9390,13 +9405,10 @@
                     <div class="cr-form-group">
 
                         <label for="cr-sunday-disservice-date">
-                            DELIVERY DATE
+                            DELIVERY WEEK
                         </label>
 
-                        <input
-                            id="cr-sunday-disservice-date"
-                            type="date"
-                        >
+                        <select id="cr-sunday-disservice-date"></select>
 
                     </div>
 
@@ -12053,8 +12065,10 @@
     <p>Select. Edit. Review. Save. Push.</p>
 </footer>
 
+<script src="js/owl-calendar.js"></script>
 <script src="js/app.js?v=site-back-to-top-1"></script>
 <script src="js/control-room.js?v=318c1e"></script>
+<template id="owl-managers">
 <script src="js/control-room-tournament-upgrades.js?v=328a2"></script>
 <script src="js/control-room-tournament-formats.js?v=319c1"></script>
 <script src="js/control-room-weekly-runbook.js?v=313a"></script>
@@ -12104,6 +12118,8 @@
 <script src="js/control-room-layout.js?v=329a1"></script>
 
 
+</template>
+<script src="js/production.js"></script>
 <script>
 (() => {
 
@@ -12357,7 +12373,7 @@
                     1
                 )
 
-            : "cr-tool-runbook";
+            : "cr-tool-desk";
 
 
     openControlRoomTool(

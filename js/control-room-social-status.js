@@ -477,9 +477,8 @@ function crSocialPreviousMonth(
 // =================================
 
 
-function crSocialFormatDate(
-    value
-) {
+function crSocialFormatDate(value) {
+    if (OwlCalendar.label(value)) return OwlCalendar.label(value);
 
 
     if (

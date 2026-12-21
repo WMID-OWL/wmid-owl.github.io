@@ -599,23 +599,11 @@
     }
 
 
-    function matchDate(
-        match
-    ) {
-        const value =
-            eventForMatch(
-                match
-            )?.date
-
-        ||
-
-        match?.date;
-
-        return value
-            ? date(
-                `${value}T00:00:00`
-            )
-            : null;
+    function matchDate(match) {
+        if (match.recordedAt) return new Date(match.recordedAt);
+        const event = owlControlRoomData.events?.find(e=>e.id === match.eventId);
+        const stamp = OwlCalendar.clock(event || match);
+        return Number.isFinite(+stamp) ? stamp : null;
     }
 
 
@@ -648,7 +636,7 @@
 
     function matchesAfter(
         wrestlerId,
-        startValue
+        startValue, injury
     ) {
         const start =
             startValue instanceof Date
@@ -670,6 +658,11 @@
         )
             .filter(
                 match => {
+                    const origin = injury && owlControlRoomData.events?.find(e=>e.id === injury.eventId);
+                    if (origin && OwlCalendar.key(origin)) {
+                        const show = owlControlRoomData.events.find(e=>e.id === match.eventId);
+                        return OwlCalendar.clock(show || match) > OwlCalendar.clock(origin);
+                    }
                     const completed =
                         matchDate(
                             match
@@ -1199,7 +1192,7 @@
             const matchCountSince =
                 matchesAfter(
                     wrestlerId,
-                    latest.occurredAt
+                    latest.occurredAt, latest.injury
                 );
 
             if (

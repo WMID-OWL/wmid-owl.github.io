@@ -1,3 +1,5 @@
+import "../js/owl-calendar.js";
+const calendar = globalThis.OwlCalendar;
 import fs from "node:fs/promises";
 import path from "node:path";
 
@@ -47,11 +49,7 @@ function normalize(value) {
         .toLowerCase();
 }
 
-function asDate(dateString) {
-    return new Date(
-        `${dateString}T00:00:00Z`
-    );
-}
+function asDate(dateString) { return calendar.clock(dateString); }
 
 function monthId(dateString) {
     return String(dateString || "")
@@ -2142,7 +2140,7 @@ const [
     readJson(
         "data/events.json",
         []
-    ),
+    ).then(rows => rows.map(event => ({ ...event, date: calendar.key(event) }))),
 
         readJson(
         "data/matches.json",
@@ -2421,6 +2419,7 @@ const announcedEventIds =
 
 let eligibleEvents =
     events
+        .filter(event => event.date && (!event.status || normalize(event.status) === "completed"))
         .filter(
             event =>
                 completedMatchesByEvent.has(
@@ -2756,6 +2755,7 @@ const worldHistoryMemory =
                 ||
                 "",
 
+            ...calendar.fields(event),
             date:
                 event.date,
 

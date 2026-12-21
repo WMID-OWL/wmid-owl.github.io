@@ -159,7 +159,7 @@ function renderTournamentDirectory(
             const statusClass =
 
                 getTournamentStatusClass(
-                    tournament.status
+                    OwlCalendar.tournamentStatus(tournament)
                 );
 
 
@@ -295,7 +295,7 @@ function renderTournamentDirectory(
                             )}"
                         >
                             ${escapeTournamentText(
-                                tournament.status
+                                OwlCalendar.tournamentStatus(tournament)
                             )}
                         </span>
 

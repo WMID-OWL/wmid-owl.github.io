@@ -1,0 +1,40 @@
+.owl-tool {display:flex;align-items:center;gap:3px}
+.owl-tool[hidden],.cr-tool-sidebar-group[hidden],#owl-order[hidden]{display:none!important}
+.owl-tool .cr-tool-jump-link{flex:1;min-width:0}
+.owl-tool button,.owl-pins button{color:#aab7c9;background:none;border:0;cursor:pointer;padding:6px;font-size:16px}
+.owl-tool button[aria-pressed=true],.owl-tool button:hover{color:#ffd478}
+.owl-pins{display:flex;flex-wrap:wrap;gap:4px}
+.owl-pins button{background:#1a2738;font-size:12px;border-radius:6px}
+.owl-find,.owl-search,#owl-show{display:block;width:100%;background:#0b111a;color:#eef4fc;border:1px solid #364760;border-radius:6px;padding:10px;min-width:0}
+.owl-search{font-size:13px;margin:4px 0}
+.desk-heading{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:16px}
+.desk-heading label{font-size:11px;letter-spacing:.12em;max-width:100%;color:#bcc9d9}
+#owl-show {font-size:15px;margin-top:6px}
+#cr-tool-desk{color:#f8fafc}
+#owl-summary{background:linear-gradient(110deg,#112d50,#0c1522);border-left:4px solid #4ca6ff;padding:20px 24px;margin:20px 0}
+#owl-summary[data-brand=Revolt]{background:linear-gradient(110deg,#471e18,#16141b);border-color:#ff602e}
+#owl-summary h2{font-size:clamp(26px,3vw,44px);line-height:1.2;margin:6px 0}
+#owl-summary small,#owl-count{letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:#dfe5ee}
+#owl-summary p,#owl-card small,#owl-card-state,#owl-log,#owl-health{color:#bac6d6;font-size:14px;line-height:1.6}
+.desk-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,1fr);gap:32px}
+#cr-tool-desk h3{font-size:19px;margin:12px 0}
+#owl-card{padding:0;list-style:none}
+#owl-card li,#owl-health p{display:flex;align-items:center;gap:10px;border-bottom:1px solid #2a3547;padding:12px 0;margin:0}
+#owl-card li[draggable=true]{cursor:grab}
+#owl-card li div{flex:1;min-width:0;overflow-wrap:anywhere}
+#owl-card li span{font-variant-numeric:tabular-nums;color:#7e96af;font-size:14px}
+#owl-card small{display:block}
+#cr-tool-desk button,.owl-recovery button{background:#1d2a3d;border:1px solid #394a61;color:#f5f9ff;padding:9px 12px;border-radius:6px;cursor:pointer;font-weight:600}
+#cr-tool-desk button:hover,.owl-recovery button:hover{border-color:#7fc7ff}
+#cr-tool-desk button:disabled{opacity:.36;cursor:default}
+#owl-steps button{display:block;width:100%;margin:0 0 5px;text-align:left}
+#owl-steps button.ready{color:#79dbb7;background:#112b28;border-color:#21433e}
+#owl-health p{justify-content:space-between;padding:6px 0}
+#owl-jobs a{display:block;font-size:13px;color:#99ceff;padding:5px 0}
+#owl-refresh,#owl-build-check{margin-top:12px}
+.owl-alert,#owl-jobs a.owl-alert,#cr-tool-desk button.owl-alert{color:#ffbe82;text-align:left}
+.desk-actions{display:flex;gap:8px}
+#owl-save-order{background:#125bb6!important}
+.owl-recovery:not(:empty){font-size:14px;padding:12px;background:#122c3e;margin:10px 0;color:#d7eafe}
+.owl-recovery button{margin:4px}
+@media(max-width:1000px){.desk-grid{grid-template-columns:1fr;gap:14px}#owl-card li{gap:5px;font-size:14px}.owl-tool{flex:none}}

@@ -213,6 +213,7 @@ function sundayDisservicePublisherSetStatus(
 function sundayDisservicePublisherFormatDate(
     dateString
 ) {
+    if (OwlCalendar.label(dateString)) return OwlCalendar.label(dateString);
 
 
     if (!dateString) {
@@ -335,9 +336,8 @@ function sundayDisservicePublisherUpcomingSunday() {
 
 
 
-function sundayDisservicePublisherIsSunday(
-    dateString
-) {
+function sundayDisservicePublisherIsSunday(dateString) {
+    if (OwlCalendar.week(dateString)) return dateString.endsWith("-6");
 
 
     if (!dateString) {
@@ -990,7 +990,7 @@ function sundayDisservicePublisherValidate(
     ) {
 
 
-        return "Select the sermon delivery date.";
+        return "Select the sermon delivery week.";
 
     }
 
@@ -1002,7 +1002,7 @@ function sundayDisservicePublisherValidate(
     ) {
 
 
-        return "Sunday Disservice must use a Sunday delivery date.";
+        return "Sunday Disservice must use a valid OWL week.";
 
     }
 
@@ -1633,20 +1633,9 @@ async function initializeSundayDisservicePublisher() {
     }
 
 
-    if (
-        !sundayDisservicePublisherEls
-            .date
-            .value
-    ) {
-
-
-        sundayDisservicePublisherEls
-            .date
-            .value =
-
-                sundayDisservicePublisherUpcomingSunday();
-
-    }
+    const events = owlControlRoomData.events || [];
+    const weeks = [...new Set(events.filter(e=>e.status==="completed").map(OwlCalendar.week).filter(Boolean))].sort().reverse();
+    sundayDisservicePublisherEls.date.replaceChildren(...weeks.map(k=>new Option(OwlCalendar.label(k),k+"-6")));
 
 
     sundayDisservicePublisherInstallListeners();

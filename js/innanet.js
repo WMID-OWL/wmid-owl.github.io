@@ -579,9 +579,8 @@ function innanetTypeLabel(
 // =================================
 
 
-function innanetFormatDate(
-    dateString
-) {
+function innanetFormatDate(dateString) {
+    if (OwlCalendar.label(dateString)) return OwlCalendar.label(dateString);
 
 
     if (

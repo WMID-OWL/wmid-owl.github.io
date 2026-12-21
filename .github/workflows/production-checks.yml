@@ -1,0 +1,31 @@
+name: OWL production checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [owl/production-repair, main]
+    paths: ['*.html', 'css/**', 'js/**', 'scripts/**', '.github/workflows/production-checks.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            js
+            css
+            data
+            scripts
+            .github
+            assets/images/branding
+          persist-credentials: false
+      - run: node scripts/audit-site-data.mjs && node scripts/audit-automation-safety.mjs
+      - name: Test in Chrome with in-memory saves
+        run: |
+          npm install --prefix "$RUNNER_TEMP/checks" --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
+          python3 -m http.server 8321 --bind 127.0.0.1 > /dev/null 2>&1 &
+          export NODE_PATH="$RUNNER_TEMP/checks/node_modules"
+          export CHROME="$(command -v google-chrome)"
+          node scripts/test-production.cjs

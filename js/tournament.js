@@ -1967,12 +1967,12 @@ function renderTournamentPage(
 
 
     statusElement.textContent =
-        tournament.status || "";
+        OwlCalendar.tournamentStatus(tournament) || "";
 
 
     statusElement.className =
         `tournament-status tournament-status-${getTournamentPageStatusClass(
-            tournament.status
+            OwlCalendar.tournamentStatus(tournament)
         )}`;
 
 

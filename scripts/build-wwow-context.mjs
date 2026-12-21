@@ -1,3 +1,5 @@
+import "../js/owl-calendar.js";
+const calendar = globalThis.OwlCalendar;
 import fs from "node:fs/promises";
 import path from "node:path";
 
@@ -141,17 +143,7 @@ function normalize(
 
 
 
-function asDate(
-    dateString
-) {
-
-    return new Date(
-
-        `${dateString}T00:00:00Z`
-
-    );
-
-}
+function asDate(dateString) { return calendar.clock(dateString); }
 
 
 
@@ -676,7 +668,7 @@ const [
     readJson(
         "data/events.json",
         []
-    ),
+    ).then(rows => rows.map(event => ({ ...event, date: calendar.key(event) }))),
 
         readJson(
         "data/matches.json",
@@ -2111,6 +2103,7 @@ const innanetPosts =
                                 eventName:
                                     event.eventName,
 
+                                ...calendar.fields(event),
                                 date:
                                     event.date,
 

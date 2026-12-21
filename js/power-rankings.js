@@ -234,6 +234,7 @@ function pNormalize(
 function pDate(
     dateString
 ) {
+    if (globalThis.OwlCalendar?.week(dateString)) return OwlCalendar.clock(dateString);
 
     return new Date(
 
@@ -281,6 +282,7 @@ function pFormatDate(
 function pEventRankingDate(
     event
 ) {
+    if (globalThis.OwlCalendar?.week(event)) return OwlCalendar.clock(event).toISOString().slice(0,10);
 
     const exactDate =
         String(
@@ -3419,10 +3421,7 @@ function pCompletedEventGroups(
                             date:
                                 rankingDate,
 
-                            _powerUsesSlotDate:
-                                !String(
-                                    event.date || ""
-                                ).trim()
+                            _powerUsesSlotDate: Boolean(event.stage) || !event.date
 
                         },
 

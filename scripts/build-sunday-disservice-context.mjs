@@ -1,3 +1,5 @@
+import "../js/owl-calendar.js";
+const calendar = globalThis.OwlCalendar;
 import fs from "node:fs/promises";
 import path from "node:path";
 
@@ -145,17 +147,7 @@ function normalize(
 }
 
 
-function asDate(
-    dateString
-) {
-
-    return new Date(
-
-        `${dateString}T00:00:00Z`
-
-    );
-
-}
+function asDate(dateString) { return calendar.clock(dateString); }
 
 
 function isoDate(
@@ -190,6 +182,7 @@ function isoDate(
 function formatDate(
     dateString
 ) {
+    if (calendar.label(dateString)) return calendar.label(dateString);
 
     if (
         !dateString
@@ -228,6 +221,7 @@ function formatDate(
 function weekStartId(
     dateString
 ) {
+    if (calendar.week(dateString)) return calendar.week(dateString);
 
     const date =
         asDate(
@@ -269,6 +263,7 @@ function weekStartId(
 function weekEndId(
     startDate
 ) {
+    if (calendar.week(startDate)) return calendar.week(startDate) + "-6";
 
     const date =
         asDate(
@@ -372,7 +367,7 @@ const [
     readJson(
         "data/events.json",
         []
-    ),
+    ).then(rows => rows.map(event => ({ ...event, date: calendar.key(event) }))),
 
 
     readJson(
@@ -1039,6 +1034,7 @@ function buildEventPackage(
         eventType:
             event.eventType || "event",
 
+        ...calendar.fields(event),
         date:
             event.date,
 
@@ -2443,6 +2439,7 @@ for (
 
 
     pendingWeeks.push({
+        ...calendar.fields(candidate.deliveryDate),
 
         id:
             candidate.sermonId,

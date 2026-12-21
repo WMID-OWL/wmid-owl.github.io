@@ -163,6 +163,7 @@ async function loadAutomaticChampionshipHistory() {
         function formatDate(
             dateString
         ) {
+            if (OwlCalendar.label(dateString)) return OwlCalendar.label(dateString);
 
             if (!dateString) {
 
@@ -186,55 +187,8 @@ async function loadAutomaticChampionshipHistory() {
 
 
 
-        function calculateReignDays(
-            reign
-        ) {
-
-            if (
-                !reign ||
-                !reign.wonDate
-            ) {
-
-                return "—";
-
-            }
-
-
-            const startDate =
-                getDateValue(
-                    reign.wonDate
-                );
-
-
-            const endDate =
-                reign.lostDate
-
-                    ? getDateValue(
-                        reign.lostDate
-                    )
-
-                    : new Date();
-
-
-            const millisecondsPerDay =
-                1000 * 60 * 60 * 24;
-
-
-            return Math.max(
-
-                0,
-
-                Math.floor(
-                    (
-                        endDate -
-                        startDate
-                    )
-                    /
-                    millisecondsPerDay
-                )
-
-            );
-
+        function calculateReignWeeks(reign) {
+            return OwlCalendar.elapsed(reign, matches);
         }
 
 
@@ -243,44 +197,10 @@ async function loadAutomaticChampionshipHistory() {
         // AUTOMATIC DEFENSE CALCULATION
         // =================================
 
-        function matchFallsWithinReign(
-            match,
-            reign
-        ) {
-
-            if (
-                !match.date ||
-                !reign.wonDate
-            ) {
-
-                return false;
-
-            }
-
-
-            if (
-                match.date <
-                reign.wonDate
-            ) {
-
-                return false;
-
-            }
-
-
-            if (
-                reign.lostDate &&
-                match.date >
-                reign.lostDate
-            ) {
-
-                return false;
-
-            }
-
-
-            return true;
-
+        function matchFallsWithinReign(match, reign) {
+            const when = OwlCalendar.clock(match);
+            return when >= OwlCalendar.clock(reign.wonDate)
+                && (!reign.lostDate || when <= OwlCalendar.clock(reign.lostDate));
         }
 
 
@@ -842,9 +762,9 @@ async function loadAutomaticChampionshipHistory() {
                 titleReigns.sort(
                     (a, b) =>
 
-                        new Date(b.wonDate)
+                        OwlCalendar.clock(b.wonDate)
                         -
-                        new Date(a.wonDate)
+                        OwlCalendar.clock(a.wonDate)
                 );
 
 
@@ -1013,7 +933,7 @@ async function loadAutomaticChampionshipHistory() {
 
                                             ? "Current"
 
-                                            : `${calculateReignDays(reign)} Days`
+                                            : `${calculateReignWeeks(reign)} Weeks`
                                     }
 
                                 </span>
@@ -1047,10 +967,10 @@ async function loadAutomaticChampionshipHistory() {
                                 <span>
 
                                     <strong>
-                                        ${calculateReignDays(reign)}
+                                        ${calculateReignWeeks(reign)}
                                     </strong>
 
-                                    Days
+                                    Weeks
 
                                 </span>
 

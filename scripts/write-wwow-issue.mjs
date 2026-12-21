@@ -1,3 +1,4 @@
+import { issueCopy } from "./results-desk.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 
@@ -8,11 +9,11 @@ const ROOT =
 
 const TOKEN =
     String(
-        process.env.GITHUB_TOKEN || ""
+        process.env.OWL_EDITORIAL_TOKEN || ""
     ).trim();
 
 
-const MODEL =
+const MODEL = !process.env.OWL_EDITORIAL_URL ? "owl-results-desk" :
     String(
 
         process.env.WWOW_MODEL
@@ -25,7 +26,7 @@ const MODEL =
 
 
 const ENDPOINT =
-    "https://models.github.ai/inference/chat/completions";
+    process.env.OWL_EDITORIAL_URL || "";
 
 
 const REQUEST_GAP_MS =
@@ -60,16 +61,8 @@ let lastModelRequestAt =
 
 
 
-if (
-    !TOKEN
-) {
-
-    throw new Error(
-
-        "GITHUB_TOKEN is missing."
-
-    );
-
+if (ENDPOINT && (!TOKEN || !ENDPOINT.startsWith("https://"))) {
+    throw Error("An optional editorial provider requires HTTPS and a dedicated token.");
 }
 
 
@@ -1769,7 +1762,7 @@ const coverageMode =
 
 
 
-const plan = await callModelSafely(
+const plan = !ENDPOINT ? issueCopy(context) : await callModelSafely(
 
     editorialSystemPrompt,
 
@@ -1918,15 +1911,14 @@ if (
 // =================================
 
 
-const writtenSections =
-    [];
+const writtenSections = ENDPOINT ? [] : plan.sections.map(s => validateWrittenSection(s,s));
 
 
 
 for (
     let batchIndex = 0;
 
-    batchIndex < 4;
+    ENDPOINT && batchIndex < 4;
 
     batchIndex += 1
 ) {

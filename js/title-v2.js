@@ -201,6 +201,7 @@ async function loadTitleProfile() {
         function formatDate(
             dateString
         ) {
+            if (OwlCalendar.label(dateString)) return OwlCalendar.label(dateString);
 
 
             if (!dateString) {
@@ -241,73 +242,8 @@ async function loadTitleProfile() {
 
 
 
-        function calculateReignDays(
-            reign
-        ) {
-
-
-            if (
-                !reign ||
-                !reign.wonDate
-            ) {
-
-                return "—";
-
-            }
-
-
-            const startDate =
-                getDateValue(
-                    reign.wonDate
-                );
-
-
-            const endDate =
-                reign.lostDate
-
-                    ? getDateValue(
-                        reign.lostDate
-                    )
-
-                    : new Date();
-
-
-            if (
-                !startDate ||
-                !endDate
-            ) {
-
-                return "—";
-
-            }
-
-
-            const millisecondsPerDay =
-                1000 *
-                60 *
-                60 *
-                24;
-
-
-            return Math.max(
-
-                0,
-
-                Math.floor(
-
-                    (
-                        endDate -
-                        startDate
-                    )
-
-                    /
-
-                    millisecondsPerDay
-
-                )
-
-            );
-
+        function calculateReignWeeks(reign) {
+            return OwlCalendar.elapsed(reign, matches);
         }
 
 
@@ -488,47 +424,10 @@ async function loadTitleProfile() {
         // =================================
 
 
-        function matchFallsWithinReign(
-            match,
-            reign
-        ) {
-
-
-            if (
-                !match ||
-                !reign ||
-                !match.date ||
-                !reign.wonDate
-            ) {
-
-                return false;
-
-            }
-
-
-            if (
-                match.date <
-                reign.wonDate
-            ) {
-
-                return false;
-
-            }
-
-
-            if (
-                reign.lostDate &&
-                match.date >
-                reign.lostDate
-            ) {
-
-                return false;
-
-            }
-
-
-            return true;
-
+        function matchFallsWithinReign(match, reign) {
+            const when = OwlCalendar.clock(match);
+            return when >= OwlCalendar.clock(reign.wonDate)
+                && (!reign.lostDate || when <= OwlCalendar.clock(reign.lostDate));
         }
 
 
@@ -731,15 +630,11 @@ document.body.dataset.brand =
                 .sort(
                     (a, b) =>
 
-                        new Date(
-                            a.wonDate
-                        )
+                        OwlCalendar.clock(a.wonDate)
 
                         -
 
-                        new Date(
-                            b.wonDate
-                        )
+                        OwlCalendar.clock(b.wonDate)
                 );
 
 
@@ -760,15 +655,11 @@ document.body.dataset.brand =
                 .sort(
                     (a, b) =>
 
-                        new Date(
-                            b.wonDate
-                        )
+                        OwlCalendar.clock(b.wonDate)
 
                         -
 
-                        new Date(
-                            a.wonDate
-                        )
+                        OwlCalendar.clock(a.wonDate)
                 );
 
 
@@ -840,7 +731,7 @@ document.body.dataset.brand =
 
 
                 currentDays.textContent =
-                    calculateReignDays(
+                    calculateReignWeeks(
                         currentReign
                     );
 
@@ -1056,7 +947,7 @@ document.body.dataset.brand =
 
                     <td>
 
-                        ${calculateReignDays(reign)}
+                        ${calculateReignWeeks(reign)}
 
                     </td>
 

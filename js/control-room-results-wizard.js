@@ -9049,6 +9049,7 @@ function crResultsBuildCompletedRecord(
     }
 
 
+    record.recordedAt = new Date().toISOString();
     record.status =
         "completed";
 
@@ -9370,7 +9371,7 @@ function crResultsCreateReignId(
             ),
 
             crResultsSlug(
-                event.date
+                OwlCalendar.key(event)
             ),
 
             crResultsSlug(
@@ -9458,11 +9459,11 @@ function crResultsBuildTitleReignUpdate(
 
         ||
 
-        !event.date
+        !OwlCalendar.key(event)
     ) {
 
         throw new Error(
-            "The event date could not be found for the championship result."
+            "The OWL month and week could not be found for the championship result."
         );
 
     }
@@ -9544,9 +9545,11 @@ function crResultsBuildTitleReignUpdate(
 
 
         activeReign.lostDate =
-            event.date;
+            OwlCalendar.key(event);
 
 
+        activeReign.lostPeriodId = event.periodId || "";
+        activeReign.lostStage = event.stage || "";
         activeReign.lostAt =
             event.name || "";
 
@@ -9581,8 +9584,10 @@ function crResultsBuildTitleReignUpdate(
             holder.holderId,
 
         wonDate:
-            event.date,
+            OwlCalendar.key(event),
 
+        wonPeriodId: event.periodId || "",
+        wonStage: event.stage || "",
         wonAt:
             event.name || "",
 

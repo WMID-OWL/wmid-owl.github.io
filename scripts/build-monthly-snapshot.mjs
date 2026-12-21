@@ -1,3 +1,5 @@
+import "../js/owl-calendar.js";
+const calendar = globalThis.OwlCalendar;
 import fs from "node:fs/promises";
 import path from "node:path";
 import vm from "node:vm";
@@ -168,17 +170,7 @@ function normalize(
 
 
 
-function asDate(
-    dateString
-) {
-
-    return new Date(
-
-        `${dateString}T00:00:00Z`
-
-    );
-
-}
+function asDate(dateString) { return calendar.clock(dateString); }
 
 
 
@@ -1277,6 +1269,7 @@ async function loadPowerRankingEngine() {
     const context =
 
         vm.createContext({
+            OwlCalendar: calendar, window: { OWLCalendar: { getSlot: event => calendar.week(event) ? {periodId:event.periodId,week:Number(event.stage.slice(-1))} : null } },
 
             console,
 
@@ -1480,7 +1473,7 @@ const [
     readJson(
         "data/events.json",
         []
-    ),
+    ).then(rows => rows.map(event => ({ ...event, date: calendar.key(event) }))),
 
 
     readJson(
@@ -1808,10 +1801,7 @@ const startDate =
     `${TARGET_MONTH}-01`;
 
 
-const endDate =
-    monthEnd(
-        TARGET_MONTH
-    );
+const endDate = calendar.week(closingDate) ? TARGET_MONTH + "-week-4-6" : monthEnd(TARGET_MONTH);
 
 
 const targetYear =
@@ -2461,6 +2451,7 @@ for (
 
                     {
 
+                        ...calendar.fields(event),
                         date:
                             event.date,
 
@@ -2567,6 +2558,7 @@ for (
 
                     {
 
+                        ...calendar.fields(event),
                         date:
                             event.date,
 
@@ -3824,6 +3816,7 @@ const snapshot = {
                     event.eventType || "",
 
 
+                ...calendar.fields(event),
                 date:
                     event.date,
 

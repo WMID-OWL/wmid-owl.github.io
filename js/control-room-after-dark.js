@@ -1075,6 +1075,7 @@ function afterDarkPublisherNormalize(
 function afterDarkPublisherFormatDate(
     dateString
 ) {
+    if (OwlCalendar.label(dateString)) return OwlCalendar.label(dateString);
 
 
     if (!dateString) {
@@ -1261,7 +1262,7 @@ function afterDarkPublisherEvents() {
 
     return afterDarkPublisherArray(
         owlControlRoomData.events
-    );
+    ).map(e=>({...e, date:OwlCalendar.key(e)}));
 
 }
 
@@ -2514,7 +2515,7 @@ function afterDarkPublisherValidate(
 
     if (!draft.airDate) {
 
-        return "Select the episode air date.";
+        return "Select the episode air week.";
 
     }
 
@@ -2539,7 +2540,7 @@ function afterDarkPublisherValidate(
 
     if (duplicateId) {
 
-        return "An After Dark episode already exists for this air date.";
+        return "An After Dark episode already exists for this air week.";
 
     }
 
@@ -2572,6 +2573,7 @@ function afterDarkPublisherValidate(
     }
 
 
+    if (OwlCalendar.week(draft.revoltEvent) && (OwlCalendar.week(draft.revoltEvent) !== OwlCalendar.week(draft.ascensionEvent) || draft.airDate !== OwlCalendar.key(draft.revoltEvent))) return "Choose both shows and the air week from the same OWL week.";
     if (!draft.ascensionSummary) {
 
         return "Enter the Ascension summary.";
@@ -3201,6 +3203,8 @@ async function initializeAfterDarkPublisher() {
     }
 
 
+    const dates = afterDarkPublisherEvents().filter(e=>e.brand==="Revolt" && e.status==="completed");
+    afterDarkPublisherEls.airDate.replaceChildren(...dates.map(e=>new Option(OwlCalendar.label(e) || e.date, e.date)));
     const selectedRevolt =
 
         afterDarkPublisherEventById(

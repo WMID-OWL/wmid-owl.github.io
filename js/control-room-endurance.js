@@ -545,29 +545,17 @@
     }
 
 
-    function matchDate(
-        match
-    ) {
-
-        if (
-            !match?.date
-        ) {
-
-            return null;
-
-        }
-
-
-        return validDate(
-            `${match.date}T00:00:00`
-        );
-
+    function matchDate(match) {
+        if (match.recordedAt) return new Date(match.recordedAt);
+        const event = owlControlRoomData.events?.find(e=>e.id === match.eventId);
+        const stamp = OwlCalendar.clock(event || match);
+        return Number.isFinite(+stamp) ? stamp : null;
     }
 
 
     function matchesAfterDate(
         wrestlerId,
-        date
+        date, injury
     ) {
 
         if (
@@ -597,6 +585,11 @@
                     }
 
 
+                    const origin = injury && owlControlRoomData.events?.find(e=>e.id === injury.eventId);
+                    if (origin && OwlCalendar.key(origin)) {
+                        const show = owlControlRoomData.events.find(e=>e.id === match.eventId);
+                        return OwlCalendar.clock(show || match) > OwlCalendar.clock(origin);
+                    }
                     const completedDate =
                         matchDate(
                             match
@@ -1030,7 +1023,7 @@
             const matchesSinceInjury =
                 matchesAfterDate(
                     wrestlerId,
-                    latest.date
+                    latest.date, latest.injury
                 );
 
 

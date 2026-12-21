@@ -1,3 +1,5 @@
+import "../js/owl-calendar.js";
+const calendar = globalThis.OwlCalendar;
 import fs from "node:fs/promises";
 import path from "node:path";
 
@@ -154,23 +156,13 @@ function normalize(
 }
 
 
-function asDate(
-    dateString
-) {
-
-
-    return new Date(
-
-        `${dateString}T00:00:00Z`
-
-    );
-
-}
+function asDate(dateString) { return calendar.clock(dateString); }
 
 
 function formatDate(
     dateString
 ) {
+    if (calendar.label(dateString)) return calendar.label(dateString);
 
 
     if (
@@ -241,6 +233,7 @@ function isoDate(
 function weekStartId(
     dateString
 ) {
+    if (calendar.week(dateString)) return calendar.week(dateString);
 
 
     const date =
@@ -285,6 +278,7 @@ function weekStartId(
 function weekEndId(
     startDate
 ) {
+    if (calendar.week(startDate)) return calendar.week(startDate) + "-6";
 
 
     const date =
@@ -381,7 +375,7 @@ const [
     readJson(
         "data/events.json",
         []
-    ),
+    ).then(rows => rows.map(event => ({ ...event, date: calendar.key(event) }))),
 
 
     readJson(
@@ -779,6 +773,7 @@ function buildEventPackage(event) {
         eventType:
             event.eventType || "weekly",
 
+        ...calendar.fields(event),
         date:
             event.date,
 
@@ -1450,6 +1445,7 @@ for (
         });
 
     pendingWeeks.push({
+        ...calendar.fields(week.revolt),
         id:
             `after-dark-${week.revolt.date}`,
 

@@ -431,35 +431,21 @@
         };
     }
 
-    const currentWeek =
-        () =>
-            weekFromStart(
-                monday()
-            );
-
-    const weekById =
-        id =>
-            weekFromStart(
-                parseDate(
-                    id
-                )
-
-                ||
-
-                monday()
-            );
-
-    const day =
-        (
-            week,
-            index
-        ) =>
-            dateId(
-                addDays(
-                    week.start,
-                    index
-                )
-            );
+    function selectedShow() {
+        return eventData().find(e => e.id === window.owlActiveShowId) || OwlCalendar.active(eventData());
+    }
+    function scheduledWeek(slot) {
+        return {id:slot, ...OwlCalendar.fields(slot), startDate:slot+"-0", endDate:slot+"-6",
+            label:OwlCalendar.label(slot)};
+    }
+    const currentWeek = () => {
+        const slot = OwlCalendar.week(selectedShow());
+        return slot ? scheduledWeek(slot) : weekFromStart(monday());
+    };
+    const weekById = id => OwlCalendar.week(id) ? scheduledWeek(OwlCalendar.week(id)) : weekFromStart(parseDate(id) || monday());
+    const day = (week,index) => week.stage ? week.id+"-"+index : dateId(addDays(week.start,index));
+    const todayKey = () => currentWeek().stage ? OwlCalendar.key(selectedShow()) : dateId(new Date());
+    const stages = ["Preparation","Ascension","Revolt","Follow-up","Production","PPV","Closeout"];
 
     const id =
         (
@@ -471,6 +457,7 @@
     function shortDate(
         value
     ) {
+        if (OwlCalendar.week(value)) return stages[Number(value.slice(-1))] || OwlCalendar.label(value);
         const date =
             typeof value ===
                 "string"
@@ -903,7 +890,7 @@
     function ppvs(
         week
     ) {
-        return eventData()
+        return eventData().map(e=>({...e,date:OwlCalendar.key(e)}))
             .filter(
                 event => {
                     const date =
@@ -997,7 +984,7 @@
                 const prefix =
                     `ppv-${slug}`;
 
-                const prep =
+                const prep = week.stage ? day(week,4) :
                     clampDate(
                         addDays(
                             eventDate,
@@ -1006,7 +993,7 @@
                         week
                     );
 
-                const followup =
+                const followup = week.stage ? day(week,6) :
                     clampDate(
                         addDays(
                             eventDate,
@@ -1059,7 +1046,7 @@
                                 ],
 
                             note:
-                                "The event database date controls this task; the Runbook does not force PPVs onto Sunday."
+                                "The event’s Month and Week control this task."
                         })
                     ),
 
@@ -1273,6 +1260,15 @@
                 })
             );
 
+        for (const task of generated) {
+            const match = /^(ascension|revolt)-(results|youtube)$/.exec(task.templateId);
+            if (!match || !week.stage) continue;
+            const event = eventData().find(e => OwlCalendar.week(e)===week.id && text(e.brand).toLowerCase()===match[1]);
+            if (!event) continue;
+            task.eventId=event.id;
+            task.type="automatic";
+            task.autoRule=match[2]==="youtube" ? "event-youtube" : "event-completed";
+        }
         return [
             ...generated,
 
@@ -1435,9 +1431,7 @@
 
     function views() {
         const today =
-            dateId(
-                new Date()
-            );
+            todayKey();
 
         const map =
             new Map(
@@ -1512,9 +1506,7 @@
 
     function buckets() {
         const today =
-            dateId(
-                new Date()
-            );
+            todayKey();
 
         const result = {
             next:
@@ -1738,9 +1730,7 @@
                 .toISOString();
 
         const today =
-            dateId(
-                new Date()
-            );
+            todayKey();
 
         const map =
             new Map(
@@ -1753,8 +1743,8 @@
             );
 
         return {
-            id:
-                week.id,
+            ...OwlCalendar.fields(week.id),
+            id: week.id,
 
             startDate:
                 week.startDate,
@@ -1765,10 +1755,7 @@
             label:
                 week.label,
 
-            eventIds:
-                ppvs(
-                    week
-                ).map(
+            eventIds: week.stage ? eventData().filter(e=>OwlCalendar.week(e)===week.id).map(e=>e.id) : ppvs(week).map(
                     event =>
                         event.id
                 ),
@@ -1947,9 +1934,7 @@
         els.today.textContent =
             current
 
-                ? fullDate(
-                    new Date()
-                )
+                ? selectedShow()?.name || week.label
 
                 : "Archived week";
 
@@ -2314,8 +2299,8 @@
         );
 
         renderBucket(
-            "Due Today",
-            "TODAY / OVERDUE",
+            "Due Now",
+            "CURRENT STAGE / OVERDUE",
             grouped.due,
             "is-due"
         );
@@ -2474,6 +2459,7 @@
                 activeWeekId
             );
 
+        els.customDue.replaceChildren(...stages.map((label,i)=>new Option(label, day(week,i))));
         els.customDue.min =
             week.startDate;
 
@@ -2484,9 +2470,7 @@
             activeWeekId ===
                 currentWeek().id
 
-                ? dateId(
-                    new Date()
-                )
+                ? todayKey()
 
                 : week.startDate;
 
@@ -2691,7 +2675,7 @@
                 week.endDate
         ) {
             setMessage(
-                "The custom task due date must fall inside the current Monday–Sunday week.",
+                "The custom task due date must fall inside the active OWL week.",
                 "error"
             );
 
@@ -2768,9 +2752,7 @@
             "manual";
 
         els.customDue.value =
-            dateId(
-                new Date()
-            );
+            todayKey();
     }
 
     function initialize() {
@@ -2834,6 +2816,7 @@
         addCustom
     );
 
+    window.addEventListener("owl-active-show",initialize);
     window.addEventListener(
         "owl-control-room-data-loaded",
         initialize

@@ -83,7 +83,7 @@
             tournament.year || "";
 
         tournamentCreateStatusSelect.value =
-            tournament.status || "Upcoming";
+            OwlCalendar.tournamentStatus(tournament) || "Upcoming";
 
         tournamentCreateBadge.value =
             tournament.badge || "";

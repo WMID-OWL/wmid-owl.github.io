@@ -15,7 +15,9 @@
     "finisher2": "",
     "finisherGif": "assets/images/finishers/jordan-pack-finisher-1.gif",
     "finisher2Gif": "",
-    "signatureMoves": ["TOUR OF THE WOODS (tour of the islands)"],
+    "signatureMoves": [
+      "TOUR OF THE WOODS (tour of the islands)"
+    ],
     "whyImHere": "Jordan Pack did not come to OWL for fame, championships, or acceptance. Known only as “The Mad Wolf,” Pack emerged from the woods of Durango, Colorado, where rumors claim he was raised among wolves. Whether those stories are true remains unknown—and Pack has never cared enough to explain himself.\n\nA loner by nature, he enters the ring wearing a wolf headdress and a straitjacket, unleashing years of frustration through overwhelming strength and brutal violence. Pack displays the instincts of a predator: patient, territorial, relentless, and always ready to strike. Wrestling gives him a place to release the rage that has followed him out of the wilderness. He is not here to belong. He is here to hunt.",
     "team": "",
     "teamId": "",
@@ -24,7 +26,7 @@
     "championshipsHeld": [],
     "awards": [],
     "manager": ""
-},
+  },
   {
     "id": "errol-capleton",
     "name": "Errol Capleton",
@@ -658,7 +660,7 @@
     "rosterMobileScale": 1.5,
     "rosterMobileX": 60,
     "rosterMobileY": 6
-},
+  },
   {
     "id": "finn-balor",
     "name": "Finn Balor",
@@ -685,7 +687,7 @@
     "championshipsHeld": [],
     "awards": [],
     "rosterMobileY": 8
-},
+  },
   {
     "id": "yoshiki-inamura",
     "name": "Nick Wayne",
@@ -991,7 +993,9 @@
     "finisher2": "EUROPEAN CLUTCH",
     "finisherGif": "assets/images/finishers/zack-sabre-jr-finisher-1.gif",
     "finisher2Gif": "assets/images/finishers/zack-sabre-jr-finisher-2.gif",
-    "signatureMoves": ["CLARKY CAT (modified octopus submission)"],
+    "signatureMoves": [
+      "CLARKY CAT (modified octopus submission)"
+    ],
     "whyImHere": "Zack Sabre Jr. does not believe in wasted motion, wasted emotion, or wasted opponents. He sees wrestling as a problem to be solved, a body to be dismantled, and a mind to be embarrassed before the bell ever stops ringing. When he came to OWL, he had no interest in friendship, nostalgia, or playing nice with the roster.\n\nThen Johnny Gargano became useful.\n\nZack respected Johnny’s toughness before he respected the man himself. Gargano kept surviving positions most wrestlers would panic in, kept adapting, and kept forcing Zack to think one step further. That interested him. Zack still thinks Johnny is too sentimental, too dramatic, and entirely too American about things—but he also knows Gargano can fight, endure, and create openings. For Zack, that makes him a rare kind of partner: one worth tolerating.",
     "team": "B.T.T.I.T.W (Best Tag Team In The World)",
     "teamId": "b-t-t-i-t-w-best-tag-team-in-the-world",
@@ -1269,7 +1273,7 @@
     "country": "United States",
     "countryCode": "US",
     "flag": "🇺🇸",
-    "brand": "Ascension",
+    "brand": "Revolt",
     "division": "Men",
     "photo": "assets/images/wrestlers/rob-van-dam.png",
     "currentTitle": "",
@@ -1295,7 +1299,7 @@
     "country": "United States",
     "countryCode": "US",
     "flag": "🇺🇸",
-    "brand": "Ascension",
+    "brand": "Revolt",
     "division": "Men",
     "photo": "assets/images/wrestlers/matt-riddle.png",
     "currentTitle": "",
@@ -3852,7 +3856,7 @@
     "finisherGif": "assets/images/finishers/allen-genn-finisher-1.gif",
     "finisher2Gif": "assets/images/finishers/allen-genn-finisher-2.gif",
     "signatureMoves": [],
-    "whyImHere": "Dynamite Disco Dave grew up chasing two things through Harlem: the loudest party and the toughest fight. He found both in wrestling. Dave moves like someone replaced his nervous system with a live electrical cable, bouncing between sudden strikes, frantic footwork, and offense that feels improvised until it lands perfectly. Outside the ring, he is a nonstop storm of sequins, sunglasses, questionable decisions, and stories that begin with “you had to be there.”\n\nUnderneath the chaos, however, Dave is fiercely competitive. He knows opponents see the costume before they see the athlete, and he loves punishing that mistake. Funk Buster changes the mood instantly, while Funk You Up ends the night altogether. Dave came to OWL to keep the party alive—and make every doubter dance against their will.",
+    "whyImHere": "Allen Genn came to OWL to prove that collegiate fundamentals still matter when the level of competition rises. An All-American out of Ann Arbor, he treats every match like a wrestling tournament: establish position, control the hips, force the opponent to carry weight, and turn one mistake into a throw or pinning sequence. Beside Eric Shields in the Genn-Eric Varsity Club, Allen is the more physical positional wrestler of the pair. He is not interested in viral moments or flashy shortcuts. He came to Revolt to make opponents remember that disciplined fundamentals can still dictate the entire match.",
     "team": "Genn - Eric Varsity Club",
     "teamId": "genn-eric-varsity-club",
     "faction": "",
@@ -3878,7 +3882,7 @@
     "finisherGif": "assets/images/finishers/eric-shields-finisher-1.gif",
     "finisher2Gif": "assets/images/finishers/eric-shields-finisher-2.gif",
     "signatureMoves": [],
-    "whyImHere": "Dynamite Disco Dave grew up chasing two things through Harlem: the loudest party and the toughest fight. He found both in wrestling. Dave moves like someone replaced his nervous system with a live electrical cable, bouncing between sudden strikes, frantic footwork, and offense that feels improvised until it lands perfectly. Outside the ring, he is a nonstop storm of sequins, sunglasses, questionable decisions, and stories that begin with “you had to be there.”\n\nUnderneath the chaos, however, Dave is fiercely competitive. He knows opponents see the costume before they see the athlete, and he loves punishing that mistake. Funk Buster changes the mood instantly, while Funk You Up ends the night altogether. Dave came to OWL to keep the party alive—and make every doubter dance against their will.",
+    "whyImHere": "Eric Shields came to OWL convinced that technical wrestling should be uncomfortable. Another Ann Arbor collegiate standout, he specializes in limb control, pressure and submission transitions, using the Ann Arbor Lock as the clearest expression of a style designed to remove options until an opponent has nowhere left to go. Alongside Allen Genn in the Genn-Eric Varsity Club, Shields is the more submission-focused technician, turning their shared amateur foundation into a methodical tag-team trap. He came to Revolt to prove that fundamentals do not need spectacle when they can simply make opponents quit.",
     "team": "Genn - Eric Varsity Club",
     "teamId": "genn-eric-varsity-club",
     "faction": "",

@@ -1031,6 +1031,7 @@ async function loadRepositoryData(
     try {
 
 
+        await window.loadOwlManagers();
         const dataDirectory =
             await repositoryHandle.getDirectoryHandle(
                 "data"

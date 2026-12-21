@@ -1,3 +1,5 @@
+import { sundayCopy } from "./results-desk.mjs";
+import "../js/owl-calendar.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 
@@ -8,11 +10,11 @@ const ROOT =
 
 const TOKEN =
     String(
-        process.env.GITHUB_TOKEN || ""
+        process.env.OWL_EDITORIAL_TOKEN || ""
     ).trim();
 
 
-const MODEL =
+const MODEL = !process.env.OWL_EDITORIAL_URL ? "owl-results-desk" :
     String(
 
         process.env.SUNDAY_DISSERVICE_MODEL
@@ -59,7 +61,7 @@ const REQUEST_GAP_MS =
 
 const ENDPOINT =
 
-    "https://models.github.ai/inference/chat/completions";
+    process.env.OWL_EDITORIAL_URL || "";
 
 
 const MAX_RATE_LIMIT_RETRIES =
@@ -75,17 +77,8 @@ let lastModelRequestAt =
 
 
 
-if (
-    !TOKEN
-) {
-
-
-    throw new Error(
-
-        "GITHUB_TOKEN is missing."
-
-    );
-
+if (ENDPOINT && (!TOKEN || !ENDPOINT.startsWith("https://"))) {
+    throw Error("An optional editorial provider requires HTTPS and a dedicated token.");
 }
 
 
@@ -1181,6 +1174,7 @@ function buildPromptPackage(
             sermon:
                 weekPackage.sermon,
 
+            ...OwlCalendar.fields(weekPackage.deliveryDate),
             deliveryDate:
                 weekPackage.deliveryDate,
 
@@ -1948,6 +1942,7 @@ function createSermonRecord(
             ),
 
 
+        ...OwlCalendar.fields(weekPackage.deliveryDate),
         deliveryDate:
             weekPackage.deliveryDate,
 
@@ -2038,6 +2033,7 @@ function createArchiveEntry(
             sermonRecord.sermon,
 
 
+        ...OwlCalendar.fields(sermonRecord.deliveryDate),
         deliveryDate:
             sermonRecord.deliveryDate,
 
@@ -2255,6 +2251,7 @@ for (
         );
 
 
+    const finalCopy = !ENDPOINT ? cleanGeneratedCopy(sundayCopy(weekPackage)) : await (async () => {
     const draft =
 
         await callModelSafely(
@@ -2309,13 +2306,11 @@ ${compactPromptJson(
         );
 
 
-    const finalCopy =
-
+    return 
         cleanGeneratedCopy(
             audited
         );
-
-
+    })();
     validateGeneratedCopy(
         finalCopy
     );

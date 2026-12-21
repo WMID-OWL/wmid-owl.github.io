@@ -2435,6 +2435,7 @@
             };
 
 
+            delete profile.reviewPreviousName;
             const updatedDatabase = {
 
                 ...database,

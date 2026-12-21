@@ -1,3 +1,5 @@
+import { showPosts } from "./results-desk.mjs";
+import "../js/owl-calendar.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 
@@ -8,7 +10,7 @@ const ROOT =
 
 const TOKEN =
     String(
-        process.env.GITHUB_TOKEN || ""
+        process.env.OWL_EDITORIAL_TOKEN || ""
     ).trim();
 
 
@@ -24,7 +26,7 @@ const MAX_EVENTS =
     );
 
 
-const MODEL =
+const MODEL = !process.env.OWL_EDITORIAL_URL ? "owl-results-desk" :
     String(
 
         process.env.INNANET_MODEL
@@ -38,7 +40,7 @@ const MODEL =
 
 const ENDPOINT =
 
-    "https://models.github.ai/inference/chat/completions";
+    process.env.OWL_EDITORIAL_URL || "";
 
 
 
@@ -96,16 +98,8 @@ let lastModelRequestAt =
 
 
 
-if (
-    !TOKEN
-) {
-
-    throw new Error(
-
-        "GITHUB_TOKEN is missing."
-
-    );
-
+if (ENDPOINT && (!TOKEN || !ENDPOINT.startsWith("https://"))) {
+    throw Error("An optional editorial provider requires HTTPS and a dedicated token.");
 }
 
 
@@ -2589,6 +2583,7 @@ async function saveEventToMonth(
 
 
     const eventEntry = {
+        ...OwlCalendar.fields(eventPackage.event),
 
 
         eventId:
@@ -2734,8 +2729,8 @@ async function saveEventToMonth(
             relativePath,
 
 
-        showCount:
-            month.events.length,
+        showCount: month.events.filter(e => !e.pulseId).length,
+        pulseCount: month.events.filter(e => e.pulseId).length,
 
 
         postCount:
@@ -3002,6 +2997,7 @@ for (
     try {
 
 
+        const validatedPosts = !ENDPOINT ? showPosts(eventPackage) : await (async () => {
         const posts =
             [];
 
@@ -3066,8 +3062,7 @@ for (
         // =================================
 
 
-        const validatedPosts =
-
+        return 
             validatePosts(
 
                 {
@@ -3085,8 +3080,7 @@ for (
         // =================================
         // SAVE EVENT IMMEDIATELY
         // =================================
-
-
+        })();
         const summary =
 
             await saveEventToMonth(
