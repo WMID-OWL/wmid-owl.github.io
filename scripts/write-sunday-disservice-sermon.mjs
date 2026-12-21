@@ -2306,8 +2306,7 @@ ${compactPromptJson(
         );
 
 
-    return 
-        cleanGeneratedCopy(
+    return cleanGeneratedCopy(
             audited
         );
     })();

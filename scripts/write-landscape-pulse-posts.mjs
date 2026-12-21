@@ -2971,8 +2971,7 @@ for (
 
 
 
-        return 
-            validatePosts(
+        return validatePosts(
 
                 posts,
                 pulse

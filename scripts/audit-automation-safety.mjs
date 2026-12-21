@@ -15,112 +15,21 @@ const WORKFLOW_DIRECTORY =
 // =================================
 
 
+// GitHub permits three downstream workflow_run levels. Each publisher builds
+// its own queue before reading it. Standalone queue builders stay manual.
 const requiredWorkflows = [
-
-    {
-        file:
-            "build-after-dark-context.yml",
-
-        workflowName:
-            "Build After Dark Context",
-
-        upstreamWorkflow:
-            "Generate Innanet Posts",
-
-        script:
-            "scripts/build-after-dark-context.mjs",
-
-        requiresModels:
-            false,
-
-        requiresWrite:
-            true
-    },
-
-    {
-        file:
-            "generate-after-dark-episode.yml",
-
-        workflowName:
-            "Generate After Dark Episode",
-
-        upstreamWorkflow:
-            "Build After Dark Context",
-
-        script:
-            "scripts/write-after-dark-episode.mjs",
-
-        requiresModels:
-            true,
-
-        requiresWrite:
-            true
-    },
-
-    {
-        file:
-            "build-sunday-disservice-context.yml",
-
-        workflowName:
-            "Build Sunday Disservice Context",
-
-        upstreamWorkflow:
-            "Generate After Dark Episode",
-
-        script:
-            "scripts/build-sunday-disservice-context.mjs",
-
-        requiresModels:
-            false,
-
-        requiresWrite:
-            true
-    },
-
-    {
-        file:
-            "generate-sunday-disservice-sermon.yml",
-
-        workflowName:
-            "Generate Sunday Disservice Sermon",
-
-        upstreamWorkflow:
-            "Build Sunday Disservice Context",
-
-        script:
-            "scripts/write-sunday-disservice-sermon.mjs",
-
-        requiresModels:
-            true,
-
-        requiresWrite:
-            true
-    },
-
-    {
-        file:
-            "generate-sunday-disservice-audio.yml",
-
-        workflowName:
-            "Generate Sunday Disservice Audio",
-
-        upstreamWorkflow:
-            "Generate Sunday Disservice Sermon",
-
-        script:
-            "scripts/generate-sunday-disservice-audio.mjs",
-
-        requiresModels:
-            false,
-
-        requiresWrite:
-            true
-    }
-
-];
-
+    ["generate-innanet-posts","Generate Innanet Posts",null,"write-innanet-posts","build-innanet-context"],
+    ["generate-after-dark-episode","Generate After Dark Episode","Generate Innanet Posts","write-after-dark-episode","build-after-dark-context"],
+    ["generate-sunday-disservice-sermon","Generate Sunday Disservice Sermon","Generate After Dark Episode","write-sunday-disservice-sermon","build-sunday-disservice-context"],
+    ["generate-sunday-disservice-audio","Generate Sunday Disservice Audio","Generate Sunday Disservice Sermon","generate-sunday-disservice-audio"]
+].map(([file,workflowName,upstreamWorkflow,script,builder])=>({
+    file:file+".yml",workflowName,upstreamWorkflow,script:"scripts/"+script+".mjs",builder,requiresWrite:true
+}));
 
 const manualOnlyWorkflows = [
+    "build-innanet-context.yml",
+    "build-after-dark-context.yml",
+    "build-sunday-disservice-context.yml",
 
     "audit-site-links.yml",
     "audit-site-data.yml",
@@ -445,23 +354,20 @@ for (
     );
 
 
-    requireCondition(
-        hasWorkflowRunTrigger(
-            source
-        ),
-        workflowPath,
-        "Required workflow_run trigger is missing."
-    );
-
-
-    requireCondition(
-        source.includes(
-            definition.upstreamWorkflow
-        ),
-        workflowPath,
-        `Workflow must run after "${definition.upstreamWorkflow}".`
-    );
-
+    if (definition.upstreamWorkflow) {
+        requireCondition(hasWorkflowRunTrigger(source) && source.includes(definition.upstreamWorkflow),
+            workflowPath,"Missing expected upstream "+definition.upstreamWorkflow);
+        requireCondition(source.includes("workflow_run.conclusion == 'success'"),workflowPath,"Requires a successful parent");
+    } else {
+        requireCondition(/push:\s*branches:\s*- main/.test(source),workflowPath,"Innanet should run on main.");
+        for(const path of ["data/events.json","data/matches.json","data/segments.json","data/announced-matches.json"])
+            requireCondition(source.includes(path),workflowPath,"Missing trigger "+path);
+    }
+    if (definition.builder) {
+        const pos=source.indexOf("node scripts/"+definition.builder+".mjs");
+        requireCondition(pos>=0 && pos<source.search(/id:\s*queue/),workflowPath,"Queue must be fresh before checking eligibility.");
+        requireCondition(!source.includes("secrets.GITHUB_TOKEN"),workflowPath,"The editorial writer does not need a repository token.");
+    }
 
     requireCondition(
         hasManualTrigger(
@@ -489,23 +395,6 @@ for (
         workflowPath,
         "Workflow does not define a concurrency group."
     );
-
-
-    if (
-        definition.requiresModels
-    ) {
-
-        requireCondition(
-            hasPermission(
-                source,
-                "models",
-                "read"
-            ),
-            workflowPath,
-            "AI writer workflow does not declare models: read."
-        );
-
-    }
 
 
     if (

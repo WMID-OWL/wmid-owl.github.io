@@ -3062,8 +3062,7 @@ for (
         // =================================
 
 
-        return 
-            validatePosts(
+        return validatePosts(
 
                 {
 

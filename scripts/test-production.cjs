@@ -57,7 +57,7 @@ try{
  assert.match(await page.locator("#cr-runbook-event-summary").textContent(),/Blood on the Sand/);
  console.log("PPV passed");
  const reign=await page.evaluate(()=>{
-   crResultsSelectedMatch={championshipId:"test-belt",sides:[{wrestlers:["rey-fenix"]},{wrestlers:["pluto-carter"]}]};
+   crResultsSelectedMatch={eventId:"revolt-ep-1-2026-07-week-1",championshipId:"test-belt",sides:[{wrestlers:["rey-fenix"]},{wrestlers:["pluto-carter"]}]};
    const result=crResultsBuildTitleReignUpdate([],{resultType:"win",winningSideIndex:0});
    const defense=crResultsBuildTitleReignUpdate(result.reigns,{resultType:"win",winningSideIndex:0});
    const change=crResultsBuildTitleReignUpdate(defense.reigns,{resultType:"win",winningSideIndex:1});

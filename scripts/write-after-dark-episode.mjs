@@ -1789,8 +1789,7 @@ ${JSON.stringify(
         );
 
 
-    return 
-        cleanGeneratedCopy(
+    return cleanGeneratedCopy(
             audited
         );
     })();

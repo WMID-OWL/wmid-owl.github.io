@@ -40,43 +40,37 @@ async function loadCareerHighlights() {
             reignResponse
         ] = await Promise.all([
 
-            fetch(
-                "data/wrestlers.json",
+            owlRead("data/wrestlers.json",
                 {
                     cache: "no-store"
                 }
             ),
 
-            fetch(
-                "data/matches.json",
+            owlRead("data/matches.json",
                 {
                     cache: "no-store"
                 }
             ),
 
-            fetch(
-                "data/events.json",
+            owlRead("data/events.json",
                 {
                     cache: "no-store"
                 }
             ),
 
-            fetch(
-                "data/teams.json",
+            owlRead("data/teams.json",
                 {
                     cache: "no-store"
                 }
             ),
 
-            fetch(
-                "data/championships.json",
+            owlRead("data/championships.json",
                 {
                     cache: "no-store"
                 }
             ),
 
-            fetch(
-                "data/title-reigns.json",
+            owlRead("data/title-reigns.json",
                 {
                     cache: "no-store"
                 }
@@ -170,6 +164,7 @@ async function loadCareerHighlights() {
         function getDateValue(
             dateString
         ) {
+            if (OwlCalendar.week(dateString)) return +OwlCalendar.clock(dateString);
 
 
             if (!dateString) {
@@ -677,7 +672,7 @@ async function loadCareerHighlights() {
 
 
             if (
-                !match.date ||
+                !OwlCalendar.key(match) ||
                 !reign.wonDate
             ) {
 
@@ -687,7 +682,7 @@ async function loadCareerHighlights() {
 
 
             if (
-                match.date <
+                OwlCalendar.key(match) <
                 reign.wonDate
             ) {
 
@@ -698,7 +693,7 @@ async function loadCareerHighlights() {
 
             if (
                 reign.lostDate &&
-                match.date >
+                OwlCalendar.key(match) >
                 reign.lostDate
             ) {
 
@@ -1244,15 +1239,11 @@ async function loadCareerHighlights() {
 
                         const dateDifference =
 
-                            getDateValue(
-                                a.date
-                            )
+                            getDateValue(OwlCalendar.key(a))
 
                             -
 
-                            getDateValue(
-                                b.date
-                            );
+                            getDateValue(OwlCalendar.key(b));
 
 
                         if (

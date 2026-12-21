@@ -10414,16 +10414,6 @@ async function crResultsSaveResult() {
                 );
 
 
-        const updatedMatchesText =
-            crResultsAppendRecordText(
-
-                matchesFile.text,
-
-                completedRecord
-
-            );
-
-
         const updatedAnnouncedText =
 
             announcedFile
@@ -10527,6 +10517,9 @@ async function crResultsSaveResult() {
                 );
 
 
+                for(const t of tournamentUpdate.database.tournaments || []) {
+                    t.status = OwlCalendar.tournamentStatus(t);
+                }
                 updatedTournamentText =
 
                     crResultsSerializeJsonObject(
@@ -10596,6 +10589,7 @@ async function crResultsSaveResult() {
                 titleUpdate.changed
             ) {
 
+                completedRecord.titleOutcome = titleUpdate.consequence === "defense" ? "retained" : "changed";
                 updatedTitleText =
                     crResultsSerializeJsonArray(
                         titleUpdate.reigns
@@ -10604,6 +10598,16 @@ async function crResultsSaveResult() {
             }
 
         }
+
+
+        const updatedMatchesText =
+            crResultsAppendRecordText(
+
+                matchesFile.text,
+
+                completedRecord
+
+            );
 
 
         writtenFiles.push(

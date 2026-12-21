@@ -1,218 +1,116 @@
 name: Generate Innanet Posts
-
-
 on:
-
-  workflow_run:
-
-    workflows:
-
-      - Build Innanet Context
-
-    types:
-
-      - completed
-
-
+  push:
+    branches:
+      - main
+    paths:
+      - "data/matches.json"
+      - "data/segments.json"
+      - "data/announced-matches.json"
+      - "data/events.json"
+      - "data/wrestlers.json"
+      - "data/teams.json"
+      - "data/championships.json"
+      - "data/title-reigns.json"
+      - "data/innanet/accounts.json"
+      - "data/innanet/archive-index.json"
+      - "data/wwow/archive-index.json"
+      - "scripts/build-innanet-context.mjs"
+      - "scripts/write-innanet-posts.mjs"
+      - "scripts/results-desk.mjs"
+      - "js/owl-calendar.js"
   workflow_dispatch:
-
     inputs:
-
       max_events:
-
         description:
           "Number of pending shows to generate"
-
         required:
           true
-
         default:
           "1"
-
-
-
 permissions:
-
   contents:
     write
-
-  models:
-    read
-
-
-
 concurrency:
-
   group:
     innanet-writer
-
   cancel-in-progress:
     false
-
-
-
 jobs:
-
   generate-posts:
-
-    if: >
-
-      github.event_name == 'workflow_dispatch'
-
-      ||
-
-      github.event.workflow_run.conclusion == 'success'
-
-
     runs-on:
       ubuntu-latest
-
-
     steps:
-
-
       - name: Check out repository
-
         uses:
           actions/checkout@v4
-
         with:
-
           ref:
             main
-
-
-
       - name: Set up Node
-
         uses:
           actions/setup-node@v4
-
         with:
-
           node-version:
             "20"
-
-
-
+      - name: Rebuild queue from current main
+        run: node scripts/build-innanet-context.mjs
       - name: Read Innanet generation queue
-
         id:
           queue
-
         run: |
-
           COUNT=$(node -e "
-
           const fs = require('fs');
-
           const queue = JSON.parse(
-
               fs.readFileSync(
-
                   'data/innanet/generation-queue.json',
-
                   'utf8'
-
               )
-
           );
-
           process.stdout.write(
-
               String(
-
                   Number(
-
                       queue.pendingEventCount || 0
-
                   )
-
               )
-
           );
-
           ")
-
-
           echo "count=$COUNT" >> "$GITHUB_OUTPUT"
-
-
           echo "Pending Innanet events: $COUNT"
-
-
-
       - name: Generate Innanet posts
-
         if: >
-
           steps.queue.outputs.count != '0'
-
         env:
-
-          GITHUB_TOKEN:
-            ${{ secrets.GITHUB_TOKEN }}
-
           MAX_EVENTS:
             ${{ github.event_name == 'workflow_dispatch' && inputs.max_events || steps.queue.outputs.count }}
-
-          INNANET_MODEL:
-            openai/gpt-4o-mini
-
           INNANET_REQUEST_GAP_MS:
             "15000"
-
           INNANET_EVENT_GAP_MS:
             "20000"
-
-
         run: |
-
           node scripts/write-innanet-posts.mjs
-
-
-
       - name: Refresh Innanet generation queue
-
         if: >
-
           always()
-
           &&
-
           steps.queue.outputs.count != '0'
-
         run: |
-
           node scripts/build-innanet-context.mjs
-
-
-
       - name: Commit generated Innanet content
-
         if: always()
-
         run: |
-
           git add data/innanet
-
-
           if git diff --cached --quiet; then
-
             echo "No Innanet content changes to commit."
-
             exit 0
-
           fi
-
-
           git config user.name "github-actions[bot]"
-
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-
           git commit \
             -m "Publish Innanet event reactions"
-
-
-          git push
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch --no-tags origin main
+            git rebase FETCH_HEAD || exit 1
+          done
+          exit 1

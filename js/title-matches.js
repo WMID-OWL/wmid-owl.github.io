@@ -38,29 +38,25 @@ async function loadTitleMatchHistory() {
             reignsResponse
         ] = await Promise.all([
 
-            fetch(
-                "data/matches.json",
+            owlRead("data/matches.json",
                 {
                     cache: "no-store"
                 }
             ),
 
-            fetch(
-                "data/wrestlers.json",
+            owlRead("data/wrestlers.json",
                 {
                     cache: "no-store"
                 }
             ),
 
-            fetch(
-                "data/events.json",
+            owlRead("data/events.json",
                 {
                     cache: "no-store"
                 }
             ),
 
-            fetch(
-                "data/title-reigns.json",
+            owlRead("data/title-reigns.json",
                 {
                     cache: "no-store"
                 }
@@ -177,6 +173,7 @@ async function loadTitleMatchHistory() {
         function formatDate(
             dateString
         ) {
+            if(OwlCalendar.label(dateString)) return OwlCalendar.label(dateString);
 
 
             return new Date(
@@ -374,15 +371,11 @@ async function loadTitleMatchHistory() {
                 .sort(
                     (a, b) =>
 
-                        new Date(
-                            `${b.date}T00:00:00`
-                        )
+                        OwlCalendar.clock(b)
 
                         -
 
-                        new Date(
-                            `${a.date}T00:00:00`
-                        )
+                        OwlCalendar.clock(a)
                 );
 
 
@@ -435,7 +428,7 @@ async function loadTitleMatchHistory() {
 
 
             if (
-                match.date <
+                OwlCalendar.key(match) <
                 reign.wonDate
             ) {
 
@@ -446,7 +439,7 @@ async function loadTitleMatchHistory() {
 
             if (
                 reign.lostDate &&
-                match.date >
+                OwlCalendar.key(match) >
                 reign.lostDate
             ) {
 
@@ -691,7 +684,7 @@ async function loadTitleMatchHistory() {
 
                         <span class="title-match-date">
 
-                            ${formatDate(match.date)}
+                            ${formatDate(OwlCalendar.key(match))}
 
                         </span>
 
