@@ -296,6 +296,13 @@
         if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(record.periodId)) errors.push("Select a valid event month.");
         if (!["week-1", "week-2", "week-3", "week-4"].includes(record.stage)) errors.push("Select Week 1, Week 2, Week 3, or Week 4.");
         if (!["upcoming", "completed"].includes(record.status)) errors.push("Select a valid event status.");
+        if (record.status === "completed" && original?.status !== "completed") {
+            const eventId = ui.mode.value === "edit" ? ui.select.value : "";
+            const pending = owlControlRoomData.announcedMatches.filter(m => m.eventId === eventId).length;
+            const results = owlControlRoomData.matches.some(m => m.eventId === eventId && m.status === "completed");
+            if (pending) errors.push("Finish or remove the remaining " + pending + (pending === 1 ? " announced match" : " announced matches") + " before completing this event.");
+            else if (record.eventType === "weekly" && !results) errors.push("Save the weekly show as Upcoming and enter results before completing it.");
+        }
         if (fields.youtubeVideoId.value.trim() && !record.youtubeVideoId) errors.push("The YouTube value is not a supported URL or clean video ID.");
         return errors;
     }

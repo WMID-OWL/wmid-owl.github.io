@@ -323,12 +323,13 @@ const helpers = buildNameHelpers(
     Array.isArray(teams) ? teams : []
 );
 
+const pendingCards = new Set((await readJson("data/announced-matches.json", [])).map(m => m.eventId));
 const completedWeeklyEvents = (
     Array.isArray(owlEvents)
         ? owlEvents
         : []
 )
-    .filter(event => normalize(event.status) === "completed")
+    .filter(event => normalize(event.status) === "completed" && !pendingCards.has(event.id))
     .map(event => ({
         event,
         showId: getWeeklyShowId(event)

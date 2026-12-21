@@ -62,6 +62,11 @@ try{
  console.log("Reorder passed");
  const openEditor=()=>page.locator('a[href="#cr-tool-events"]').first().click();
  await openEditor();
+ await page.selectOption("#cr-event-status","completed");
+ assert.ok(await page.isDisabled("#cr-save-event"));
+ assert.equal(await page.textContent("#cr-event-editor-status"),"CHECK FIELDS");
+ await page.selectOption("#cr-event-status","upcoming");
+ console.log("Incomplete card blocked");
  await page.fill("#cr-event-tagline","draft check");
  await page.reload();await connect();await openEditor();
  await page.locator(".owl-recovery button").first().click();

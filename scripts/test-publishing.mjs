@@ -38,6 +38,14 @@ try {
     run("build-after-dark-context");
     assert.equal(read("after-dark/generation-queue").pendingWeekCount,0);
     events[1].stage="week-4";save("events",events);
+    save("announced-matches",[{eventId:events[1].id,status:"announced"}]);
+    run("build-innanet-context");run("build-after-dark-context");run("sync-owl-landscape-events");
+    assert.equal(read("innanet/generation-queue").pendingEventCount,0);
+    assert.equal(read("after-dark/generation-queue").pendingWeekCount,0);
+    const synced=()=>read("landscape/events").events.filter(e=>e.sourceEventId?.startsWith("test-"));
+    assert.equal(synced().length,1);
+    save("announced-matches",[]);
+    run("sync-owl-landscape-events");assert.equal(synced().length,2);
     run("build-innanet-context");run("write-innanet-posts");run("build-innanet-context");
     assert.equal(read("innanet/"+month).events.length,2);
     run("build-after-dark-context");

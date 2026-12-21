@@ -1,7 +1,7 @@
 # OWL Website & Control Room Operations Guide
 
 **Status:** Active internal operations guide  
-**Last revised:** September 22, 2026  
+**Last revised:** December 20, 2026<br>
 **Applies to:** OWL website data flow, Control Room operation, tournament processing, rankings, Landscape sync, GitHub automation, and repository publishing
 
 ---
@@ -509,6 +509,26 @@ As of September 22, 2026:
 ---
 
 ## 15. Revision Log
+
+### December 20, 2026
+
+#### Producing a show
+
+1. Pull main, open the local Control Room in Chrome and connect the repository. Active Show opens the earliest upcoming card the first time and remembers the last selection on this browser.
+2. Choose the event once. The checklist opens Event Manager, Match Booker, match graphics, Results Wizard, Segments and Weekly Runbook with the same show wherever eligible. Completed matches keep their slots. Drag the announced matches or use the arrows, then save the order.
+3. Event Manager keeps a draft per event in the browser. Restore or discard it after a reload. Save writes to the connected folder. Review inherited ratings in Parameter Editor before saving a replacement wrestler’s profile.
+4. Use a normal YouTube watch or share link for the replay. Enter the results when ready. Confirm the card is finished and the show is marked completed before pushing. Segments can be entered for completed shows.
+5. Push through GitHub Desktop and use Check GitHub runs to see the latest workflow results. Pull generated changes before starting the next edit. Publication indicators reflect files in the connected folder.
+
+#### What updates automatically
+
+- Month and Week come from the event. Sortable week keys identify show order inside a week. They are separate from recording timestamps.
+- A completed show with results and no remaining bookings can publish Innanet coverage. Landscape syncs eligible completed weekly shows individually.
+- After Dark requires Ascension and Revolt in the same OWL week. Sunday Disservice follows the weekly edition. The monthly WWoW workflow checks the closed month and preserves frozen history.
+- Standard text coverage uses stored results and ratings. It works offline and makes no paid calls. The separate Sunday audio workflow keeps its existing enable switch.
+- Portrait and finisher previews are regenerated from changed originals. Original media stays available as a fallback.
+- The production checks run a synthetic week in a temporary folder and use memory for Chrome saves. Run `node scripts/test-publishing.mjs` from the repository root to rehearse publication locally without modifying the live data.
+
 
 ### September 22, 2026
 

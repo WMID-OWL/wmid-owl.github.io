@@ -360,6 +360,7 @@ function signature(
 const [
 
     events,
+    announced,
     matches,
     segments,
     wrestlers,
@@ -377,6 +378,8 @@ const [
         []
     ).then(rows => rows.map(event => ({ ...event, date: calendar.key(event) }))),
 
+
+    readJson("data/announced-matches.json", []),
 
     readJson(
         "data/matches.json",
@@ -1149,6 +1152,7 @@ async function loadPriorEpisodes() {
 // WEEK GROUPING
 // =================================
 
+const unfinished = new Set(announced.map(m => m.eventId));
 const completedWeeklyEvents =
     array(events)
         .filter(
@@ -1161,7 +1165,7 @@ const completedWeeklyEvents =
 
                 &&
 
-                isWeeklyEvent(event)
+                !unfinished.has(event.id) && isWeeklyEvent(event)
 
                 &&
 

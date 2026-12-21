@@ -8,6 +8,7 @@ on:
       - ".github/workflows/sync-owl-landscape-events.yml"
       - "data/events.json"
       - "data/matches.json"
+      - "data/announced-matches.json"
       - "data/segments.json"
       - "data/wrestlers.json"
       - "data/teams.json"
