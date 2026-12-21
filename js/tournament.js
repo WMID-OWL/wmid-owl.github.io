@@ -2085,16 +2085,13 @@ async function loadTournamentPage() {
 
             await Promise.all([
 
-                fetch(
-                    "data/tournaments.json"
+                owlRead("data/tournaments.json"
                 ),
 
-                fetch(
-                    "data/wrestlers.json"
+                owlRead("data/wrestlers.json"
                 ),
 
-                fetch(
-                    "data/teams.json"
+                owlRead("data/teams.json"
                 )
 
             ]);

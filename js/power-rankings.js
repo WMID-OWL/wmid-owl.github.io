@@ -4957,4 +4957,4 @@ async function pLoadRankings() {
 // =================================
 
 
-pLoadRankings();
+if (powerEls.content) pLoadRankings();

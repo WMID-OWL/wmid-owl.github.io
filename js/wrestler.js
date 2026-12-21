@@ -23,8 +23,7 @@ async function loadWrestlerProfile() {
         // ---------------------------------
 
         const wrestlerResponse =
-            await fetch(
-                "data/wrestlers.json",
+            await owlRead("data/wrestlers.json",
                 {
                     cache: "no-store"
                 }
@@ -32,8 +31,7 @@ async function loadWrestlerProfile() {
 
 
                const matchResponse =
-            await fetch(
-                "data/matches.json",
+            await owlRead("data/matches.json",
                 {
                     cache: "no-store"
                 }
@@ -41,8 +39,7 @@ async function loadWrestlerProfile() {
 
 
         const injuryResponse =
-            await fetch(
-                "data/injuries.json",
+            await owlRead("data/injuries.json",
                 {
                     cache: "no-store"
                 }

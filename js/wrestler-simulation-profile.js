@@ -862,22 +862,19 @@
             ] =
                 await Promise.all([
 
-                    fetch(
-                        "data/owl-parameter-profiles.json",
+                    owlRead("data/owl-parameter-profiles.json",
                         {
                             cache: "no-store"
                         }
                     ),
 
-                    fetch(
-                        "data/owl-parameter-reference.json",
+                    owlRead("data/owl-parameter-reference.json",
                         {
                             cache: "no-store"
                         }
                     ),
 
-                    fetch(
-                        "data/endurance-profiles.json",
+                    owlRead("data/endurance-profiles.json",
                         {
                             cache: "no-store"
                         }

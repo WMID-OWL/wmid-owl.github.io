@@ -29,6 +29,7 @@
         href="css/home-annual-cover.css?v=312b"
     >
 
+<link rel="stylesheet" href="css/broadcast.css">
 </head>
 
 
@@ -168,32 +169,8 @@
 
 
 <div class="hero-actions">
-
-
-                <a
-                    class="button button-primary"
-                    href="roster.html"
-                >
-                    Explore the roster
-                </a>
-
-
-                                <a
-                    class="button button-ghost"
-                    href="events.html"
-                >
-                    View events
-                </a>
-
-
-                <a
-                    class="button button-ghost"
-                    href="trophy-room.html"
-                >
-                    Enter Trophy Room
-                </a>
-
-
+                <a class="button button-primary" id="owl-watch" href="events.html">Latest show</a>
+                <a class="button button-ghost" id="owl-next" href="events.html">Next card</a>
             </div>
 
 
@@ -201,6 +178,7 @@
 
 
     </section>
+    <section id="owl-broadcasts" class="owl-broadcasts" aria-label="Latest and upcoming"></section>
 
 
 
@@ -337,6 +315,14 @@
     </article>
 
 
+</section>
+<section class="owl-hub" id="owl-hub">
+    <div id="owl-race" class="owl-pane"></div>
+    <div class="owl-pane"><div class="owl-kicker">Power Rankings • This month</div>
+        <select aria-label="Choose rankings division" id="owl-division"><option value="men-singles">Men’s singles</option><option value="women-singles">Women’s singles</option><option value="men-tags">Men’s tag teams</option><option value="women-tags">Women’s tag teams</option></select>
+        <ol id="owl-top-five"></ol><a href="power-rankings.html">Full rankings →</a>
+    </div>
+    <div class="owl-pane" id="owl-feed"></div>
 </section>
 
     <!-- =================================
@@ -515,164 +501,7 @@
     ================================== -->
 
 
-    <section class="section home-simulation-section">
 
-
-        <div class="home-simulation-feature">
-
-
-            <div class="home-simulation-copy">
-
-
-                <p class="eyebrow">
-                    BEHIND THE BELL
-                </p>
-
-
-                <h2>
-                    How OWL Simulates
-                </h2>
-
-
-                <p>
-
-                    OWL uses a modified Fire Pro Wrestling World
-                    setup with official DLC. Every roster member
-                    begins at 160 points, with results inside the
-                    ring creating permanent progression over time.
-
-                </p>
-
-
-                <div class="home-simulation-facts">
-
-
-                    <article>
-
-
-                        <strong>
-                            160
-                        </strong>
-
-
-                        <span>
-                            STARTING POINTS
-                        </span>
-
-
-                    </article>
-
-
-                    <article>
-
-
-                        <strong>
-                            +20
-                        </strong>
-
-
-                        <span>
-                            CHAMPION BOOST
-                        </span>
-
-
-                    </article>
-
-
-                    <article>
-
-
-                        <strong>
-                            CPU8
-                        </strong>
-
-
-                        <span>
-                            125% SPEED
-                        </span>
-
-
-                    </article>
-
-
-                </div>
-
-
-            </div>
-
-
-
-            <div class="home-simulation-rules">
-
-
-                <p class="home-simulation-label">
-                    PERMANENT RATING GAINS
-                </p>
-
-
-                <ul class="home-simulation-rule-list">
-
-
-                    <li>
-                        <strong>+1</strong>
-                        PPV victory
-                    </li>
-
-
-                    <li>
-                        <strong>+1</strong>
-                        Championship victory
-                    </li>
-
-
-                    <li>
-                        <strong>+1</strong>
-                        Successful championship defense
-                    </li>
-
-
-                    <li>
-                        <strong>+1</strong>
-                        Designated major competition or
-                        Signature Series victory
-                    </li>
-
-
-                    <li>
-                        <strong>+1</strong>
-                        Competitively earned official future
-                        title opportunity
-                    </li>
-
-
-                </ul>
-
-
-                <p class="home-simulation-stack-note">
-
-                    Categories stack once each per outcome.
-                    A standard PPV victory earns +1, while a
-                    PPV championship victory or defense earns +2.
-
-                </p>
-
-
-                <p class="home-simulation-environment">
-
-                    Injuries are active, knockouts remain rare,
-                    and critical finishes can create storyline
-                    absences.
-
-                </p>
-
-
-            </div>
-
-
-        </div>
-
-
-    </section>
 
 
     <!-- =================================
@@ -807,108 +636,7 @@
     ================================== -->
 
 
-    <section
-        id="home-next-event-section"
-        class="section"
-        hidden
-    >
-
-
-        <div class="section-heading">
-
-
-            <div>
-
-                <p class="eyebrow">
-                    NEXT EVENT
-                </p>
-
-                <h2 id="home-next-event-heading">
-                    Loading...
-                </h2>
-
-            </div>
-
-
-            <a
-                class="text-link"
-                href="events.html"
-            >
-                All events →
-            </a>
-
-
-        </div>
-
-
-
-        <article class="event-feature home-event-feature">
-
-
-            <div
-                id="home-event-art"
-                class="event-art placeholder-art"
-            >
-
-                <span>
-                    OWL
-                </span>
-
-            </div>
-
-
-
-            <div class="event-copy">
-
-
-                <span
-                    id="home-event-type"
-                    class="tag"
-                >
-                    UPCOMING EVENT
-                </span>
-
-
-                <h3 id="home-event-name">
-                    Loading...
-                </h3>
-
-
-                <p
-                    id="home-event-date"
-                    class="home-event-date"
-                >
-                </p>
-
-
-                <p
-                    id="home-event-location"
-                    class="home-event-location"
-                    hidden
-                >
-                </p>
-
-
-                <p id="home-event-description">
-                </p>
-
-
-                <a
-                    id="home-event-link"
-                    class="button button-primary"
-                    href="events.html"
-                >
-                    Event details
-                </a>
-
-
-            </div>
-
-
-        </article>
-
-
-    </section>
+    
 
 
     <!-- =================================
@@ -1104,6 +832,164 @@
     </section>
 
 
+    <section class="section home-simulation-section">
+
+
+        <div class="home-simulation-feature">
+
+
+            <div class="home-simulation-copy">
+
+
+                <p class="eyebrow">
+                    BEHIND THE BELL
+                </p>
+
+
+                <h2>
+                    How OWL Simulates
+                </h2>
+
+
+                <p>
+
+                    OWL uses a modified Fire Pro Wrestling World
+                    setup with official DLC. Every roster member
+                    begins at 160 points, with results inside the
+                    ring creating permanent progression over time.
+
+                </p>
+
+
+                <div class="home-simulation-facts">
+
+
+                    <article>
+
+
+                        <strong>
+                            160
+                        </strong>
+
+
+                        <span>
+                            STARTING POINTS
+                        </span>
+
+
+                    </article>
+
+
+                    <article>
+
+
+                        <strong>
+                            +20
+                        </strong>
+
+
+                        <span>
+                            CHAMPION BOOST
+                        </span>
+
+
+                    </article>
+
+
+                    <article>
+
+
+                        <strong>
+                            CPU8
+                        </strong>
+
+
+                        <span>
+                            125% SPEED
+                        </span>
+
+
+                    </article>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="home-simulation-rules">
+
+
+                <p class="home-simulation-label">
+                    PERMANENT RATING GAINS
+                </p>
+
+
+                <ul class="home-simulation-rule-list">
+
+
+                    <li>
+                        <strong>+1</strong>
+                        PPV victory
+                    </li>
+
+
+                    <li>
+                        <strong>+1</strong>
+                        Championship victory
+                    </li>
+
+
+                    <li>
+                        <strong>+1</strong>
+                        Successful championship defense
+                    </li>
+
+
+                    <li>
+                        <strong>+1</strong>
+                        Designated major competition or
+                        Signature Series victory
+                    </li>
+
+
+                    <li>
+                        <strong>+1</strong>
+                        Competitively earned official future
+                        title opportunity
+                    </li>
+
+
+                </ul>
+
+
+                <p class="home-simulation-stack-note">
+
+                    Categories stack once each per outcome.
+                    A standard PPV victory earns +1, while a
+                    PPV championship victory or defense earns +2.
+
+                </p>
+
+
+                <p class="home-simulation-environment">
+
+                    Injuries are active, knockouts remain rare,
+                    and critical finishes can create storyline
+                    absences.
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
 </main>
 
 
@@ -1136,10 +1022,12 @@
 <script src="js/owl-calendar.js"></script>
 <script src="js/app.js"></script>
 
+<script src="js/power-rankings.js"></script>
 <script src="js/home.js?v=318c1g"></script>
 
 <script src="js/home-annual-cover.js?v=312b"></script>
 
+<script src="js/broadcast.js"></script>
 </body>
 
 </html>

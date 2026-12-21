@@ -216,7 +216,7 @@
             ["Event details",!!(e.name && e.image && OwlCalendar.key(e)),"events"],
             ["Book the card",total>0,"booker"],["Graphics • "+art+"/"+total,!!total && art===total,"media"],
             ["Enter results • "+complete.length+"/"+total,!!total && !order.length,"results"],
-            ["Segments • optional",segments>0,"segments"],["YouTube replay",!!e.youtubeVideoId,"events"],
+            [e.status==="completed"?"Segments • optional":"Segments • after completion",segments>0,"segments"],["YouTube replay",!!e.youtubeVideoId,"events"],
             ["Show complete",e.status==="completed" && !!complete.length && !order.length,"events"],
             ["Weekly runbook",false,"runbook"]
         ];
@@ -225,6 +225,17 @@
         }));
         paintCard();recent();health(e);
     }
+    // Results repairs and the graphics tool can populate options asynchronously.
+    for (const select of selectors.map($).filter(Boolean)) {
+        new MutationObserver(()=>{
+            const id=selector.value;
+            if (!id || select.value || select.disabled || ![...select.options].some(o=>o.value===id))return;
+            if (select.id==="cr-event-editor-select" && $("cr-event-editor-mode").value==="create")return;
+            if (select.id==="cr-booker-event" && $("cr-booker-mode").value==="edit")return;
+            select.value=id;
+            select.dispatchEvent(new Event("change",{bubbles:true}));
+        }).observe(select,{childList:true});
+    }
     function activate(id,source){
         if(loading || !fields().events?.some(e=>e.id===id))return;
         loading=true;
@@ -232,10 +243,12 @@
             selector.value=window.owlActiveShowId=id;
             store(key("show"),id);
             for(const s of selectors.map($)){
-                if(!s||s===source||s.disabled||s.value===id||![...s.options].some(o=>o.value===id))continue;
+                if(!s||s===source||s.disabled||s.value===id)continue;
+                const eligible=[...s.options].some(o=>o.value===id);
+                if(!eligible && !s.value)continue;
                 if(s.id==="cr-event-editor-select" && $("cr-event-editor-mode").value==="create")continue;
                 if(s.id==="cr-booker-event" && $("cr-booker-mode").value==="edit")continue;
-                s.value=id;
+                s.value=eligible?id:"";
                 s.dispatchEvent(new Event("change",{bubbles:true}));
             }
             window.dispatchEvent(new Event("owl-active-show"));

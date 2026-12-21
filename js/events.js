@@ -4,8 +4,7 @@ async function loadEventsDirectory() {
 
 
         const response =
-            await fetch(
-                "data/events.json",
+            await owlRead("data/events.json",
                 {
                     cache:
                         "no-store"

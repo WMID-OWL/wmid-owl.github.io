@@ -9,8 +9,7 @@ async function loadRoster() {
 
 
         const wrestlerResponse =
-            await fetch(
-                "data/wrestlers.json",
+            await owlRead("data/wrestlers.json",
                 {
                     cache: "no-store"
                 }
@@ -18,8 +17,7 @@ async function loadRoster() {
 
 
         const teamResponse =
-            await fetch(
-                "data/teams.json",
+            await owlRead("data/teams.json",
                 {
                     cache: "no-store"
                 }
@@ -27,8 +25,7 @@ async function loadRoster() {
 
 
         const factionResponse =
-            await fetch(
-                "data/factions.json",
+            await owlRead("data/factions.json",
                 {
                     cache: "no-store"
                 }
@@ -36,8 +33,7 @@ async function loadRoster() {
 
 
                 const matchResponse =
-            await fetch(
-                "data/matches.json",
+            await owlRead("data/matches.json",
                 {
                     cache: "no-store"
                 }
@@ -45,8 +41,7 @@ async function loadRoster() {
 
 
         const injuryResponse =
-            await fetch(
-                "data/injuries.json",
+            await owlRead("data/injuries.json",
                 {
                     cache: "no-store"
                 }
@@ -71,6 +66,7 @@ async function loadRoster() {
             await wrestlerResponse.json();
 
 
+        const previews = await owlPreviews();
         const teams =
             await teamResponse.json();
 
@@ -256,7 +252,7 @@ async function loadRoster() {
             return String(
                 value || ""
             )
-                .trim()
+                .trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
                 .toLowerCase();
 
         }
@@ -856,8 +852,10 @@ async function loadRoster() {
     );
 
 
-image.src =
-    wrestler.photo;
+image.loading="lazy";
+                image.decoding="async";
+                image.src=previews[wrestler.photo] || wrestler.photo;
+                if (previews[wrestler.photo]) image.onerror=()=>{image.onerror=null;image.src=wrestler.photo};
 
 
 image.alt =
@@ -2323,10 +2321,7 @@ teamGrid.innerHTML =
 
                         return (
 
-                            teamBrand ===
-                                activeBrand
-
-                            &&
+                            (searchText || teamBrand === activeBrand) &&
 
                             searchableText.includes(
                                 searchText
@@ -2434,10 +2429,7 @@ factionGrid.innerHTML =
 
                         return (
 
-                            factionBrand ===
-                                activeBrand
-
-                            &&
+                            (searchText || factionBrand === activeBrand) &&
 
                             searchableText.includes(
                                 searchText
@@ -2485,6 +2477,10 @@ factionGrid.innerHTML =
         // =================================
 
 
+        const scope = document.createElement("span");
+        scope.className="owl-search-scope";
+        scope.setAttribute("role","status");
+        searchInput.after(scope);
         function applyFilters() {
 
 
@@ -2495,6 +2491,8 @@ factionGrid.innerHTML =
 
 
 
+            scope.textContent=searchText ? "Searching across both brands • Clear to return to your filters" : "";
+            alphabetNav.hidden=Boolean(searchText) || ["tag-teams","factions"].includes(activeCategory);
             // TAG TEAM MODE
 
 
@@ -2563,7 +2561,7 @@ factionGrid.innerHTML =
 
 
                     const matchesSearch =
-                        card.dataset.search
+                        normalize(card.dataset.search)
                             .includes(
                                 searchText
                             );
@@ -2571,8 +2569,7 @@ factionGrid.innerHTML =
 
                     card.hidden =
                         !(
-                            matchesFilter &&
-                            matchesSearch
+                            (searchText || matchesFilter) && matchesSearch
                         );
 
                 }

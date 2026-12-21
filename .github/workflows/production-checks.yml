@@ -28,4 +28,4 @@ jobs:
           python3 -m http.server 8321 --bind 127.0.0.1 > /dev/null 2>&1 &
           export NODE_PATH="$RUNNER_TEMP/checks/node_modules"
           export CHROME="$(command -v google-chrome)"
-          node scripts/test-production.cjs
+          TEST_PUBLIC=yes node scripts/test-production.cjs

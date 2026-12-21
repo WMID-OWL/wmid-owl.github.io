@@ -80,22 +80,19 @@ async function loadAutomaticChampionshipHistory() {
             matchResponse
         ] = await Promise.all([
 
-            fetch(
-                "data/championships.json",
+            owlRead("data/championships.json",
                 {
                     cache: "no-store"
                 }
             ),
 
-            fetch(
-                "data/title-reigns.json",
+            owlRead("data/title-reigns.json",
                 {
                     cache: "no-store"
                 }
             ),
 
-            fetch(
-                "data/matches.json",
+            owlRead("data/matches.json",
                 {
                     cache: "no-store"
                 }

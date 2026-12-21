@@ -1228,7 +1228,7 @@ async function loadPowerRankingEngine() {
 
         source.replace(
 
-            /pLoadRankings\(\);\s*$/,
+            /(?:if \(powerEls.content\) )?pLoadRankings\(\);\s*$/,
 
             ""
 

@@ -29,10 +29,13 @@ try{
  console.log(await page.locator("#cr-connection-message").textContent(),await page.locator("#cr-tool-desk").innerText());
  const shows=await page.evaluate(()=>["owl-show","cr-event-editor-select","cr-booker-event","cr-results-event","cr-segment-event","cr-match-card-event"].map(id=>document.getElementById(id).value));
  console.log("shows",shows);
- assert.ok(shows[0] && shows.slice(0,5).every(s=>s===shows[0]));
+ assert.ok(shows[0] && shows.slice(0,4).every(s=>s===shows[0]));
  assert.equal(await page.evaluate(()=>owlControlRoomData.parameterProfiles.profiles.length),216);
+ await page.selectOption("#owl-show","ascension-ep-1-2026-07-week-1");
+ assert.equal(await page.inputValue("#cr-segment-event"),"ascension-ep-1-2026-07-week-1");
  const july="revolt-ep-1-2026-07-week-1";
  await page.selectOption("#owl-show",july);
+ assert.equal(await page.inputValue("#cr-segment-event"),"");
  assert.equal(await page.locator("#owl-card li").count(),7);
  assert.match(await page.locator("#cr-runbook-current-week").textContent(),/July 2026.*Week 1/);
  const move=page.locator("#owl-card button:enabled").first();

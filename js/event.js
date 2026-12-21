@@ -42,43 +42,37 @@ async function loadEventPage() {
             reignResponse
         ] = await Promise.all([
 
-            fetch(
-                "data/events.json",
+            owlRead("data/events.json",
                 {
                     cache: "no-store"
                 }
             ),
 
-            fetch(
-                "data/matches.json",
+            owlRead("data/matches.json",
                 {
                     cache: "no-store"
                 }
             ),
 
-            fetch(
-                "data/wrestlers.json",
+            owlRead("data/wrestlers.json",
                 {
                     cache: "no-store"
                 }
             ),
 
-            fetch(
-                "data/teams.json",
+            owlRead("data/teams.json",
                 {
                     cache: "no-store"
                 }
             ),
 
-            fetch(
-                "data/championships.json",
+            owlRead("data/championships.json",
                 {
                     cache: "no-store"
                 }
             ),
 
-            fetch(
-                "data/title-reigns.json",
+            owlRead("data/title-reigns.json",
                 {
                     cache: "no-store"
                 }
@@ -107,8 +101,8 @@ async function loadEventPage() {
             await eventResponse.json();
 
 
-        const matches =
-            await matchResponse.json();
+        const matches = await matchResponse.json();
+        const card = await owlRead("data/announced-matches.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>[]);
 
 
         const wrestlers =
@@ -785,10 +779,13 @@ document.getElementById(
                 if (event.description) {
 
 
-            document.getElementById(
-                "event-description"
-            ).textContent =
-                event.description;
+            const description = document.getElementById("event-description");
+            description.style.whiteSpace="pre-line";
+            description.replaceChildren(...event.description.split(/\*\*([^*]+)\*\*/g).map((part,i)=>{
+                if (i%2===0) return document.createTextNode(part);
+                const emphasis=document.createElement("strong");
+                emphasis.textContent=part;return emphasis;
+            }));
 
 
             document.getElementById(
@@ -1230,7 +1227,7 @@ document.getElementById(
         document.getElementById(
             "event-match-count"
         ).textContent =
-            eventMatches.length;
+            new Set([...eventMatches,...card.filter(m=>m.eventId===event.id && m.status!=="completed")].map(m=>m.id||m)).size;
 
 
 

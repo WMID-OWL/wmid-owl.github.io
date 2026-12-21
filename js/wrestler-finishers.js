@@ -82,31 +82,25 @@
 
 
 
-        const image =
-
-            document.createElement(
-                "img"
-            );
-
-
-        image.src =
-            finisher.gif;
-
-
-        image.alt =
-
-            `${finisher.name} finisher animation`;
-
-
-        image.loading =
-            "lazy";
-
-
-        media.appendChild(
-            image
-        );
-
-
+        const showGif = () => {
+            const image = new Image();
+            image.loading="lazy"; image.src=finisher.gif;
+            image.alt=finisher.name+" finisher";
+            media.replaceChildren(image);
+        };
+        owlPreviews().then(previews=>{
+            if (!previews[finisher.gif]) return showGif();
+            const clip=document.createElement("video");
+            clip.muted=true;clip.loop=true;clip.playsInline=true;clip.controls=true;
+            clip.preload="none";clip.src=previews[finisher.gif];
+            clip.setAttribute("aria-label",finisher.name);
+            clip.onerror=showGif;media.append(clip);
+            if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            new IntersectionObserver(([entry])=>{
+                if(entry.isIntersecting)clip.play().catch(()=>{});
+                else clip.pause();
+            }).observe(clip);
+        });
 
         const copy =
 
@@ -207,9 +201,7 @@
 
             const response =
 
-                await fetch(
-
-                    "data/wrestlers.json",
+                await owlRead("data/wrestlers.json",
 
                     {
                         cache:

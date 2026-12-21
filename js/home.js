@@ -17,43 +17,37 @@ async function loadHomePage() {
             reignResponse
         ] = await Promise.all([
 
-            fetch(
-                "data/events.json",
+            owlRead("data/events.json",
                 {
                     cache: "no-store"
                 }
             ),
 
-            fetch(
-                "data/matches.json",
+            owlRead("data/matches.json",
                 {
                     cache: "no-store"
                 }
             ),
 
-            fetch(
-                "data/wrestlers.json",
+            owlRead("data/wrestlers.json",
                 {
                     cache: "no-store"
                 }
             ),
 
-            fetch(
-                "data/teams.json",
+            owlRead("data/teams.json",
                 {
                     cache: "no-store"
                 }
             ),
 
-            fetch(
-                "data/championships.json",
+            owlRead("data/championships.json",
                 {
                     cache: "no-store"
                 }
             ),
 
-            fetch(
-                "data/title-reigns.json",
+            owlRead("data/title-reigns.json",
                 {
                     cache: "no-store"
                 }
@@ -474,136 +468,7 @@ async function loadHomePage() {
 
 
 
-        if (nextEvent) {
-
-
-            const section =
-                document.getElementById(
-                    "home-next-event-section"
-                );
-
-
-            section.hidden =
-                false;
-
-
-
-            document.getElementById(
-                "home-next-event-heading"
-            ).textContent =
-                nextEvent.name;
-
-
-
-            document.getElementById(
-                "home-event-name"
-            ).textContent =
-                nextEvent.name;
-
-
-
-                        document.getElementById(
-                "home-event-date"
-            ).textContent =
-                formatEventSchedule(
-                    nextEvent
-                );
-
-
-
-            document.getElementById(
-                "home-event-type"
-            ).textContent =
-
-                normalize(
-                    nextEvent.eventType
-                ) === "ppv"
-
-                    ? "UPCOMING PPV"
-
-                    : "UPCOMING EVENT";
-
-
-
-            const location =
-                document.getElementById(
-                    "home-event-location"
-                );
-
-
-            if (
-                nextEvent.location
-            ) {
-
-
-                location.textContent =
-                    nextEvent.location;
-
-
-                location.hidden =
-                    false;
-
-            }
-
-
-
-            document.getElementById(
-                "home-event-description"
-            ).textContent =
-
-                nextEvent.description ||
-
-                nextEvent.tagline ||
-
-                "The next chapter of OWL Wrestling is coming soon.";
-
-
-
-            document.getElementById(
-                "home-event-link"
-            ).href =
-
-                `event.html?id=${encodeURIComponent(nextEvent.id)}`;
-
-
-
-            if (
-                nextEvent.image
-            ) {
-
-
-                const eventArt =
-                    document.getElementById(
-                        "home-event-art"
-                    );
-
-
-                eventArt.classList.remove(
-                    "placeholder-art"
-                );
-
-
-                eventArt.innerHTML = `
-
-                    <img
-                        src="${nextEvent.image}"
-                        alt="${nextEvent.name}"
-                    >
-
-                `;
-
-            }
-
-        }
-
-
-
-        // =================================
-        // LATEST RESULTS
-        // =================================
-
-
-                const latestMatches =
+        const latestMatches =
             [...matches]
 
                 .sort(
@@ -945,15 +810,11 @@ async function loadHomePage() {
                 .sort(
                     (a, b) =>
 
-                        getDateValue(
-                            b.date
-                        )
+                        OwlCalendar.clock(b)
 
                         -
 
-                        getDateValue(
-                            a.date
-                        )
+                        OwlCalendar.clock(a)
                 );
 
 

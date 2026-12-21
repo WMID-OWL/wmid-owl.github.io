@@ -38,29 +38,25 @@ async function loadUpcomingMatchCard() {
             championshipResponse
         ] = await Promise.all([
 
-            fetch(
-                "data/announced-matches.json",
+            owlRead("data/announced-matches.json",
                 {
                     cache: "no-store"
                 }
             ),
 
-            fetch(
-                "data/wrestlers.json",
+            owlRead("data/wrestlers.json",
                 {
                     cache: "no-store"
                 }
             ),
 
-            fetch(
-                "data/teams.json",
+            owlRead("data/teams.json",
                 {
                     cache: "no-store"
                 }
             ),
 
-            fetch(
-                "data/championships.json",
+            owlRead("data/championships.json",
                 {
                     cache: "no-store"
                 }

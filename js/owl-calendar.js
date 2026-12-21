@@ -56,3 +56,19 @@
     }
     root.OwlCalendar = {elapsed,tournamentStatus,key, fields, week, label, clock, active};
 })(globalThis);
+
+// Page-scoped only. Callers get independent response bodies, including concurrent reads.
+const owlRead = (() => {
+    const requests=new Map();
+    return async (path,options) => {
+        if (!requests.has(path)) requests.set(path,fetch(path,options).catch(error=>{
+            requests.delete(path);throw error;
+        }));
+        const response=await requests.get(path);
+        if (!response.ok) requests.delete(path);
+        return response.clone();
+    };
+})();
+async function owlPreviews(){
+    try {return await (await owlRead("assets/previews/index.json")).json()} catch {return {}}
+}

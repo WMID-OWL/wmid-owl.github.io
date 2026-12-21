@@ -284,8 +284,7 @@
 
         try {
             const response =
-                await fetch(
-                    "data/career-achievements.json",
+                await owlRead("data/career-achievements.json",
                     {
                         cache:
                             "no-store"
